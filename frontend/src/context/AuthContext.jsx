@@ -5,6 +5,7 @@ import { authService } from '../services/api';
 const AuthContext = createContext(null);
 
 const STORAGE_KEY = 'classcore_session';
+const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 
 /**
  * Provides authentication state and actions to the component tree.
@@ -22,8 +23,13 @@ export function AuthProvider({ children }) {
       if (saved) {
         const session = JSON.parse(saved);
         if (session && session.user && session.token) {
-          setUser(session.user);
-          setToken(session.token);
+          const isMockSession = session.token === 'mock-jwt-token';
+          if (isMockSession === USE_MOCK) {
+            setUser(session.user);
+            setToken(session.token);
+          } else {
+            localStorage.removeItem(STORAGE_KEY);
+          }
         }
       }
     } catch {
@@ -65,7 +71,14 @@ export function AuthProvider({ children }) {
   /**
    * Log out the current user, clear state and storage, redirect to login.
    */
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    if (!USE_MOCK) {
+      try {
+        await authService.logout();
+      } catch (error) {
+        console.error('Failed to clear the backend session:', error);
+      }
+    }
     setUser(null);
     setToken(null);
     localStorage.removeItem(STORAGE_KEY);

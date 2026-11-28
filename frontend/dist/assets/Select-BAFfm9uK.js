@@ -1,6 +1,0 @@
-import{k as m,r as b,j as e}from"./index-HehoDG9h.js";/**
- * @license lucide-react v0.460.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */const f=m("ChevronDown",[["path",{d:"m6 9 6 6 6-6",key:"qrunsl"}]]);function h({options:o=[],value:t,onChange:i,placeholder:s="Select an option",error:a=!1,disabled:n=!1,className:l="",id:c,"aria-describedby":d,...u}){const x=b.useId(),p=c||x;return e.jsxs("div",{className:`relative w-full ${l}`,children:[e.jsxs("select",{id:p,value:t,onChange:i,disabled:n,"aria-invalid":a||void 0,"aria-describedby":d,className:["w-full appearance-none border rounded-lg px-3 py-2.5 pr-10 text-sm bg-white","transition-colors duration-200 outline-none cursor-pointer","focus:border-cornflower focus:ring-1 focus:ring-cornflower",a?"border-risk ring-1 ring-risk":"border-sage",n?"bg-gray-50 opacity-60 cursor-not-allowed":"",t?"text-text-primary":"text-muted/60"].filter(Boolean).join(" "),...u,children:[s&&e.jsx("option",{value:"",disabled:!0,className:"text-muted/60",children:s}),o.map(r=>e.jsx("option",{value:r.value,className:"text-text-primary",children:r.label},r.value))]}),e.jsx("span",{className:"absolute right-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none","aria-hidden":"true",children:e.jsx(f,{size:18})})]})}export{h as S};

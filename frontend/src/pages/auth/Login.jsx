@@ -302,8 +302,8 @@ const Login = () => {
       const role = authenticatedUser?.role;
       const destination = from || ROLE_DASHBOARDS[role] || '/login';
       navigate(destination, { replace: true });
-    } catch {
-      setError('Invalid credentials');
+    } catch (err) {
+      setError(err?.message || 'Unable to sign in. Please try again.');
     } finally {
       setIsSubmitting(false);
     }

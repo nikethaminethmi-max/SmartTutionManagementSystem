@@ -763,6 +763,18 @@ def login_frontend_user(
     return {"user": _user_response(user, db), "token": token}
 
 
+@router.post("/auth/logout")
+def logout_frontend_user(response: Response, request: Request):
+    response.delete_cookie(
+        key=COOKIE_NAME,
+        path="/api",
+        httponly=True,
+        secure=request.url.scheme == "https",
+        samesite="lax",
+    )
+    return {"success": True}
+
+
 @router.post("/auth/forgot-password")
 def forgot_password(_: dict[str, Any]):
     raise HTTPException(

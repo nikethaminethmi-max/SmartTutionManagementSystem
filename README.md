@@ -189,18 +189,42 @@ returned token or the cookie to authenticate protected requests. Protected
 routes enforce role restrictions and scope teacher, student, and parent
 access to their assigned classes or linked children.
 
-## Frontend Configuration
+## Connecting the Frontend to the Backend
 
-The backend exposes the frontend service contract below `/api`. The existing
-frontend service client uses the relative `/api` path, but still selects
-in-memory mock data (`USE_MOCK = true`). Therefore, the current UI does not
-send its service calls to the backend. The frontend was intentionally left
-unchanged; enable its real API mode before expecting backend-backed UI data.
+The frontend now uses the real API by default. In local development, Vite
+forwards `/api` requests to `http://127.0.0.1:8000`. Start the backend and
+frontend in separate terminals:
 
-To use relative `/api` requests, serve the frontend and backend through the
-same origin or configure a development reverse proxy. The current Vite
-configuration does not proxy `/api`, and `VITE_API_BASE_URL` is not read by the
-existing service client.
+```powershell
+# Terminal 1
+cd backend
+.\venv\Scripts\Activate.ps1
+python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+
+# Terminal 2, from the repository root
+npm run dev
+```
+
+Open `http://127.0.0.1:5173`, then sign in with an account that exists in the
+backend database. The demo usernames and passwords above are mock accounts and
+are not automatically created in the backend database.
+
+Frontend environment variables are read at build/start time:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `VITE_USE_MOCK` | `false` | Set to `true` to use the bundled mock data instead of the backend |
+| `VITE_API_BASE_URL` | `/api` | API base URL; use the full backend URL when frontend and backend are hosted separately |
+| `VITE_BACKEND_URL` | `http://127.0.0.1:8000` | Vite development proxy target for `/api` |
+
+To customize local settings, copy `frontend/.env.example` to
+`frontend/.env.local` and edit the values. Restart Vite after changing
+environment variables. For a separately hosted frontend, build it with
+`VITE_USE_MOCK=false` and `VITE_API_BASE_URL=https://<your-backend-host>/api`.
+Set `CORS_ORIGINS` on the backend to the frontend origin, for example
+`https://<your-frontend-host>` (comma-separated if there is more than one).
+The frontend sends the login token as a Bearer token and includes credentials
+for the backend session cookie.
 
 The backend database URL can be set independently in the backend terminal:
 
@@ -245,7 +269,7 @@ registration and login.
 
 | Resource | Endpoints | Access |
 | --- | --- | --- |
-| Authentication | `/api/auth/register`, `/api/auth/login`, `/api/auth/change-password`, `/api/auth/forgot-password` | Public registration/login; signed-in user for password change |
+| Authentication | `/api/auth/register`, `/api/auth/login`, `/api/auth/logout`, `/api/auth/change-password`, `/api/auth/forgot-password` | Public registration/login/logout; signed-in user for password change |
 | People and academic structure | CRUD at `/api/teachers`, `/api/students`, `/api/parents`, `/api/grades`, `/api/subjects`, `/api/classes`; `/api/academic-structure`; `/api/students/{id}/details`; parent link/unlink routes | Role-limited; writes generally admin-only |
 | Schedules and materials | CRUD at `/api/schedules` and `/api/study-materials` | Read access scoped to assigned classes or linked students; teachers can manage materials for their classes |
 | Attendance and risk | `/api/attendance`, `/api/attendance/batch`, `/api/risk-rules` | Attendance for admin/assigned teachers; risk-rule management for admin |
@@ -348,11 +372,9 @@ records, marks review, quizzes, parent-child links, and study materials. These
 compatibility records are persistent in the configured database. Existing
 role-specific routes remain available as well.
 
-The existing frontend was intentionally left unchanged. Its service client
-still selects in-memory mock data (`USE_MOCK = true`), and the current Vite
-configuration does not proxy `/api`. Consequently, the backend API is ready
-for same-origin or reverse-proxied requests, but the current frontend runtime
-will continue using mock data until that frontend configuration is changed.
+Mock mode remains available by setting `VITE_USE_MOCK=true`. Real API mode is
+the default; local development is routed through the Vite `/api` proxy, while
+production can point `VITE_API_BASE_URL` directly at the deployed backend.
 
 External email/SMS delivery and external file storage are not configured.
 Password-reset and alert re-send operations report service errors rather than

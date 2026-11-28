@@ -1,5 +1,6 @@
-const USE_MOCK = true;
-const API_BASE = '/api';
+const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+const AUTH_STORAGE_KEY = 'classcore_session';
 
 /**
  * Helper for making real API calls (used when USE_MOCK is false).
@@ -8,17 +9,46 @@ const API_BASE = '/api';
  * @returns {Promise<any>} Parsed JSON response
  */
 async function fetchAPI(endpoint, options = {}) {
-  try {
-    const response = await fetch(`${API_BASE}${endpoint}`, {
-      headers: { 'Content-Type': 'application/json', ...options.headers },
-      ...options,
-    });
-    if (!response.ok) throw new Error(`API error: ${response.status}`);
-    return await response.json();
-  } catch (err) {
-    console.error(`fetchAPI error on ${endpoint}:`, err);
-    return null;
+  const headers = new Headers(options.headers);
+  if (options.body && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
   }
+  try {
+    const savedSession = JSON.parse(localStorage.getItem(AUTH_STORAGE_KEY) || 'null');
+    const token = savedSession?.token;
+    if (token && token !== 'mock-jwt-token' && !headers.has('Authorization')) {
+      headers.set('Authorization', `Bearer ${token}`);
+    }
+  } catch {
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+  }
+
+  const response = await fetch(`${API_BASE}${endpoint}`, {
+    ...options,
+    headers,
+    credentials: 'include',
+  });
+  const responseText = await response.text();
+  let responseBody = null;
+  if (responseText) {
+    try {
+      responseBody = JSON.parse(responseText);
+    } catch {
+      responseBody = responseText;
+    }
+  }
+  if (!response.ok) {
+    const detail = responseBody && typeof responseBody === 'object'
+      ? responseBody.detail || responseBody.message
+      : responseBody;
+    throw new Error(
+      typeof detail === 'string' ? detail : `API request failed (${response.status})`
+    );
+  }
+  if (responseBody === null && responseText) {
+    throw new Error(`API returned an invalid response for ${endpoint}.`);
+  }
+  return responseBody;
 }
 
 import mockUsers from '../mock/users.json';
@@ -80,6 +110,11 @@ export const authService = {
       method: 'POST',
       body: JSON.stringify({ identifier: id, password: pwd }),
     });
+  },
+
+  async logout() {
+    if (USE_MOCK) return { success: true };
+    return fetchAPI('/auth/logout', { method: 'POST' });
   },
 
   /**

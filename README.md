@@ -1,158 +1,318 @@
-# 🎓 Smart Tuition Management System (LMS)
+ ClassCore — Smart Tuition Management System
 
-A modern, full-stack Learning Management & Tuition Institute Management System built with **React 19**, **Vite**, **Bootstrap 5**, and a **FastAPI (Python)** backend with SQLite.
+ClassCore is a full-stack tuition institute management system for administering classes, teachers, students, attendance, academic marks, fees, study materials, schedules, and academic-risk monitoring.
 
-The platform provides dedicated, role-based portals for **Students**, **Teachers**, **Parents**, and **Administrators**, featuring real-time academic risk monitoring (**SAFE Box**), QR-code-based attendance tracking, material uploads, term marks tracking, and tuition fee billing.
+The project includes a React frontend and a FastAPI backend backed by SQLite.
 
----
+## Technology Stack
 
-## 🚀 Key Features
+### Frontend
 
-### 1. 🛡️ SAFE Box Academic Risk Surveillance
-- Automated academic risk scoring categorizing students into **Safe (Green)**, **Medium Risk (Yellow)**, or **High Risk (Red)**.
-- Monitors attendance thresholds (<75%), consecutive absences, and exam mark drop-offs (>15%) to trigger early interventions.
-- Visible to instructors, students, and linked parents in real-time.
+- React 18
+- Vite 6
+- React Router 6
+- Tailwind CSS
+- Recharts
+- Lucide React
 
-### 2. 📱 QR Code Attendance Terminal
-- Students get a unique, color-coded **QR Attendance Identity Pass** generated on their dashboard (`qrcode.react`).
-- Teachers have an interactive **Attendance Terminal / Scanner** supporting hardware barcode/QR scanners (Bluetooth/USB) and instant one-touch manual overrides.
+### Backend
 
-### 3. 👥 Multi-Role Portals
-- **Student Dashboard:** View upcoming class schedule, download study materials (tutes), record term exam scores, inspect SAFE Box standing, and view fee receipts.
-- **Teacher Dashboard:** Instructor KPI ribbon, At-Risk Student surveillance table with search/filters, class session scheduler, and course material uploader.
-- **Parent Portal:** Real-time oversight of linked child's attendance percentage, SAFE Box warnings, exam report card with letter grades, and tuition fee ledger (in LKR) with Paid vs. Pending indicators.
-- **Administrator Console:** Institutional metrics, certified faculty directory, class batch management, faculty onboarding with temporary password generation.
+- Python 3.10 or newer
+- FastAPI
+- SQLAlchemy
+- SQLite
+- PyJWT
+- bcrypt
 
-### 4. ⚡ Offline Demo Engine (Zero-Backend Preview)
-- Built-in intelligent offline fallback interceptor in Axios (`src/api.js`).
-- If the FastAPI backend is disconnected or not yet started, the entire UI seamlessly operates in **Offline Demo Mode** with comprehensive, structured mock data so presentations and UI evaluations never crash.
+## System Roles
 
----
+| Role | Main capabilities |
+| --- | --- |
+| Administrator | Manage classes, assign/reassign teachers, view teachers and class lists |
+| Teacher | View class students, add schedules, upload material links, submit attendance, view dashboard statistics |
+| Student | View attendance, term marks, enrolled classes, fees, submitted marks, and SAFE Box status |
+| Parent | View linked child information, attendance summary, term marks, fees, and SAFE Box status |
 
-## 📂 Project Architecture
+## Main Features
 
-```text
-tuition-management-system/
-├── package.json              # Monorepo root workspace scripts (dev, build, lint)
-├── README.md                 # Project documentation & setup instructions
-├── backend/                  # FastAPI Backend API
-│   ├── main.py               # FastAPI entry point & CORS configuration
-│   ├── auth.py               # JWT authentication & password hashing
-│   ├── database.py           # SQLAlchemy SQLite engine & session maker
-│   ├── models.py             # Database models (User, Student, Teacher, Parent, ClassBatch, etc.)
-│   ├── schemas.py            # Pydantic request/response schemas
-│   ├── safebox.py            # SAFE Box risk calculation logic
-│   ├── tuition.db            # SQLite database
-│   ├── routers/              # API route controllers (admin, teacher, student, parent)
-│   └── venv/                 # Python virtual environment
-└── frontend/                 # React 19 + Vite Frontend SPA
-    ├── package.json          # Frontend dependencies & scripts
-    ├── vite.config.js        # Vite config with '@' alias & port 5173
-    ├── index.html            # HTML entry point with Bootstrap Icons & Plus Jakarta Sans
-    └── src/
-        ├── main.jsx          # React DOM entry point
-        ├── App.jsx           # React Router v7 & ProtectedRoute role access control
-        ├── api.js            # Axios client with JWT interceptor & Offline Fallback Engine
-        ├── mockData.js       # Structured mock datasets for offline preview
-        ├── index.css         # Global modern LMS styling variables
-        ├── hooks/
-        │   └── useToast.js   # Fast-refresh-safe toast notification hook
-        ├── components/
-        │   ├── AttendanceScanner.jsx  # QR/Barcode hardware scanner & manual roster
-        │   ├── Spinner.jsx            # Modern loading spinners
-        │   └── Toast.jsx              # Accessible floating alert toasts
-        ├── pages/
-        │   ├── Login.jsx              # Split-screen institutional portal with 1-click demo login
-        │   ├── StudentDashboard.jsx   # Student LMS dashboard
-        │   ├── TeacherDashboard.jsx   # Teacher / Instructor dashboard
-        │   ├── ParentDashboard.jsx    # Parent & Guardian portal
-        │   └── AdminDashboard.jsx     # Administrator console
-        └── styles/
-            └── dashboard.css          # Shared dashboard styling utilities
+- JWT-based login and role-based API authorization
+- Role-specific dashboards and navigation
+- Class batch creation and teacher assignment
+- Class schedule management
+- Bulk attendance submission
+- Study-material links
+- Student term-mark submission and viewing
+- Fee payment records in Sri Lankan Rupees (LKR)
+- Parent/child monitoring
+- SAFE Box academic-risk calculation
+- Responsive React interface
+
+## SAFE Box Risk Status
+
+The SAFE Box algorithm uses attendance and term marks:
+
+| Status | Condition |
+| --- | --- |
+| High Risk | Attendance is below 75%, or average term marks are below 40 |
+| Medium Risk | Attendance is between 75% and 85%, or latest term average dropped by more than 15 points |
+| Safe | Attendance is above 85% and average term marks are at least 50 |
+
+If no attendance sessions exist, attendance is treated as 0% for risk calculation.
+
+## Project Structure
+
+```
+SmartTutionManagementSystem/
+├── backend/
+│   ├── main.py              # FastAPI application and public routes
+│   ├── auth.py              # Password hashing and JWT generation
+│   ├── dependencies.py      # Authentication and role dependencies
+│   ├── database.py          # SQLAlchemy and SQLite configuration
+│   ├── models.py            # Database models
+│   ├── schemas.py           # Pydantic request/response schemas
+│   ├── safebox.py           # SAFE Box calculation
+│   ├── routers/
+│   │   ├── admin.py
+│   │   ├── teacher.py
+│   │   ├── student.py
+│   │   └── parent.py
+│   └── tuition.db           # SQLite database
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── routes/
+│   │   ├── services/        # Backend API client
+│   │   └── utils/
+│   └── package.json
+└── package.json             # Root frontend scripts
 ```
 
----
+## Prerequisites
 
-## ⚡ Quick Start Guide
+- Node.js 18 or newer
+- npm
+- Python 3.10 or newer
 
-### Prerequisites
-- **Node.js** (v18 or higher) & **npm**
-- **Python** (3.10+ recommended)
+## Installation
 
----
+### 1. Clone the repository
 
-### Running the Frontend (UI)
+```powershell
+git clone https://github.com/nikethaminethmi-max/SmartTutionManagementSystem.git
+cd SmartTutionManagementSystem
+```
 
-From the project root directory:
+### 2. Install frontend dependencies
 
-```bash
-# 1. Install frontend dependencies (if not already installed)
+```powershell
 cd frontend
 npm install
 cd ..
+```
 
-# 2. Run dev server (from root or from frontend/)
+### 3. Set up the backend environment
+
+```powershell
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install fastapi uvicorn sqlalchemy pydantic pyjwt bcrypt python-multipart
+cd ..
+```
+
+## Running the System
+
+Start the backend and frontend in two separate terminals.
+
+### Backend
+
+```powershell
+cd backend
+.\venv\Scripts\Activate.ps1
+python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Backend URLs:
+
+- API: http://127.0.0.1:8000
+- Swagger documentation: http://127.0.0.1:8000/docs
+- OpenAPI schema: http://127.0.0.1:8000/openapi.json
+
+### Frontend
+
+From the repository root:
+
+```powershell
 npm run dev
 ```
 
-The application will be accessible at: **`http://localhost:5173/`**
+Or from the frontend directory:
 
-> **Tip:** You can run `npm run dev`, `npm run build`, and `npm run lint` directly from the project root!
-
----
-
-### Running the Backend (FastAPI)
-
-In a separate terminal window:
-
-```bash
-cd backend
-
-# Activate Python virtual environment (Windows PowerShell)
-.\venv\Scripts\Activate.ps1
-
-# Run the FastAPI server via Uvicorn
-uvicorn main:app --reload --port 8000
+```powershell
+cd frontend
+npm run dev
 ```
 
-The backend API will run at **`http://localhost:8000`** (Swagger docs available at **`http://localhost:8000/docs`**).
+Frontend URL:
 
----
+- http://127.0.0.1:5173
 
-## 🔑 Pre-Configured Demo Accounts
+## Demo Accounts
 
-For instant testing and evaluation, click any of the **1-Click Demo Login** pills on the login screen or use these credentials:
+Use existing database accounts for testing, or register a user through `/register`.
 
-| Role | Email Address | Password | Landing Page |
-| :--- | :--- | :--- | :--- |
-| **Student** | `student@test.com` | `password123` | `/student-dashboard` |
-| **Teacher** | `teacher@test.com` | `password123` | `/teacher-dashboard` |
-| **Parent** | `parent@test.com` | `password123` | `/parent-dashboard` |
-| **Admin** | `admin@test.com` | `password123` | `/admin-dashboard` |
+| Role | Example email | Example password |
+| --- | --- | --- |
+| Administrator | admin@test.com | password123 |
+| Teacher | teacher@test.com | password123 |
+| Student | student@test.com | password123 |
+| Parent | parent@test.com | password123 |
 
-*(Note: Even when the backend server is offline, entering these credentials logs you into the respective dashboard via the Offline Demo Engine).*
+Demo credentials are only suitable for local development. The registered account must have the matching role and, for teacher/student/parent dashboards, a corresponding profile record in the SQLite database.
 
----
+## Frontend Configuration
 
-## 🛠️ Verification & Build Commands
+The frontend API base URL can be configured with:
 
-All lint checks and production builds are guaranteed to pass with **0 errors and 0 warnings**:
+```text
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
 
-```bash
-# Run ESLint across all frontend source files
-npm run lint
+Create `frontend/.env` if a custom backend address is required. The default API address is `http://localhost:8000`.
 
-# Build production bundle with Vite
+## Production Build
+
+```powershell
+cd frontend
 npm run build
-
-# Preview production build locally
 npm run preview
 ```
 
----
+The generated static files are written to `frontend/dist/`.
 
-## 📋 Resolved Build & Architecture Notes
+## Useful Root Commands
 
-- **Resolved `Failed to load url /src/main.jsx`:** Configured relative script paths in `frontend/index.html` (`./src/main.jsx`) and added root monorepo scripts so running commands from either the repository root or the `frontend` folder executes cleanly.
-- **Removed Dead Code:** Cleaned up stray npm artifacts in `backend/` and removed unused template CSS (`App.css`).
-- **React 19 & Fast Refresh Compliance:** Refactored `useToast` to `src/hooks/useToast.js`, eliminated synchronous effect state setters (`set-state-in-effect`), and stabilized memoization dependencies.
+```powershell
+npm run dev       # Start the Vite frontend
+npm run build     # Create a frontend production build
+npm run preview   # Preview the production build
+```
+
+The root package scripts do not start or manage the Python backend.
+
+## API Overview
+
+### Authentication
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| POST | `/register` | Register a user and role profile |
+| POST | `/login` | Log in and receive a JWT access token |
+
+### Administrator
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/admin/classes` | List classes |
+| POST | `/admin/classes` | Create a class |
+| POST | `/admin/assign-teacher` | Assign or reassign a teacher and update class details |
+| GET | `/admin/teachers` | List teachers |
+
+### Teacher
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/teacher/dashboard-stats` | Get teacher dashboard statistics |
+| GET | `/teacher/classes/{class_id}/schedule` | View class schedule |
+| POST | `/teacher/classes/{class_id}/schedule` | Add a class session |
+| GET | `/teacher/classes/{class_id}/students` | List enrolled students |
+| POST | `/teacher/classes/{class_id}/tutes` | Add a study-material link |
+| POST | `/teacher/attendance` | Bulk submit attendance |
+
+### Student
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/student/dashboard-stats` | Get student dashboard data |
+| GET | `/student/classes` | View enrolled classes |
+| GET | `/student/attendance` | View attendance records |
+| GET | `/student/term-marks` | View term marks |
+| POST | `/student/term-marks` | Submit or update term marks |
+| GET | `/student/fees` | View fee payments |
+| GET | `/student/{student_id}/safebox` | Calculate SAFE Box status |
+
+### Parent
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/parent/dashboard` | View linked child's progress, attendance, marks, and fees |
+
+Include the returned JWT token as a bearer token for protected endpoints:
+
+```text
+Authorization: Bearer <access_token>
+```
+
+## Database
+
+The system uses SQLite and creates the database tables automatically at application startup. The database file is:
+
+```text
+backend/tuition.db
+```
+
+The SQLAlchemy models cover:
+
+- Users
+- Administrators are represented by the user role
+- Students
+- Teachers
+- Parents
+- Class batches
+- Enrollments
+- Class schedules
+- Attendance
+- Study materials
+- Term marks
+- Fee payments
+
+## Current Implementation Status
+
+Implemented:
+
+- Authentication and JWT authorization
+- Role-protected API routes
+- Admin class and teacher views
+- Teacher schedule, attendance, material, and dashboard operations
+- Student marks, attendance, classes, fees, dashboard, and SAFE Box operations
+- Parent dashboard
+- React role-based routing and dashboards
+
+Not implemented or limited:
+
+- Password recovery
+- Password change
+- Full student, teacher, and parent CRUD in the frontend
+- Grade and subject CRUD
+- General schedule CRUD outside class-specific teacher operations
+- Risk-rule editing
+- Alert history and alert sending
+- Detailed student-profile backend endpoint
+- Quiz storage and quiz-generation API are not integrated into a complete student/teacher quiz workflow
+- Multiple-parent-child selection; the parent endpoint currently uses the first linked child
+
+## Development Notes
+
+- Replace the hard-coded JWT secret in `backend/auth.py` before deployment.
+- Configure CORS for the final frontend origin.
+- Do not use SQLite or demo credentials as the sole production database/security setup.
+- Use HTTPS and environment variables for secrets in a deployed environment.
+- The frontend currently communicates directly with FastAPI; no reverse proxy is configured.
+
+## License
+
+No license file is currently included. Add one before distributing or publishing the project.

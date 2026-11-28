@@ -164,23 +164,35 @@ Frontend URL:
 
 ## Demo Accounts
 
-The current frontend uses mock authentication (`USE_MOCK = true`). These
-credentials work with the frontend demo; they are not automatically created
-as backend users.
+The frontend demo credentials below are not automatically created in the
+backend database. To use them with the real API, run the development-only seed
+command described below.
 
 | Role | Username / email | Password | Demo page |
 | --- | --- | --- | --- |
 | Admin | `admin@classcore.lk` | `admin123` | `/admin/dashboard` |
 | Teacher | `teacher@classcore.lk` | `teacher123` | `/teacher/dashboard` |
-| Student | `student@classcore.lk` or `ST-2026-0001` | `student123` | `/student/dashboard` |
+| Student | `student@classcore.lk` (student ID is printed by the seed command) | `student123` | `/student/dashboard` |
 | Parent | `parent@classcore.lk` | `parent123` | `/parent/dashboard` |
 
 ## Backend Accounts and Authentication
 
-The backend does not guarantee demo accounts in a fresh database. Use accounts
-already present in the configured database or register a user. The
-frontend-compatible registration route supports student, teacher, and parent
-roles; administrator accounts must be provisioned by an administrator.
+To create the demo accounts in the local SQLite database, run this once from
+the backend directory before starting the API:
+
+```powershell
+cd backend
+.\venv\Scripts\Activate.ps1
+python seed_demo_accounts.py
+```
+
+The script prints the student ID it assigned, which can also be used to log in.
+It does not overwrite existing accounts or passwords. It only runs against
+SQLite and is for local development; do not seed these public demo passwords
+in a production deployment. In production, register real users or provision
+accounts with unique passwords. The frontend-compatible registration route
+supports student, teacher, and parent roles; administrator accounts must be
+provisioned separately.
 
 `POST /api/auth/login` accepts an email address or student ID and password. It
 returns a `{ "user": ..., "token": ... }` response and sets an HttpOnly
@@ -199,6 +211,7 @@ frontend in separate terminals:
 # Terminal 1
 cd backend
 .\venv\Scripts\Activate.ps1
+python seed_demo_accounts.py
 python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
 
 # Terminal 2, from the repository root

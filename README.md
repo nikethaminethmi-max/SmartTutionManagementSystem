@@ -162,7 +162,20 @@ Frontend URL:
 
 - http://127.0.0.1:5173
 
-## Accounts and Authentication
+## Demo Accounts
+
+The current frontend uses mock authentication (`USE_MOCK = true`). These
+credentials work with the frontend demo; they are not automatically created
+as backend users.
+
+| Role | Username / email | Password | Demo page |
+| --- | --- | --- | --- |
+| Admin | `admin@classcore.lk` | `admin123` | `/admin/dashboard` |
+| Teacher | `teacher@classcore.lk` | `teacher123` | `/teacher/dashboard` |
+| Student | `student@classcore.lk` or `ST-2026-0001` | `student123` | `/student/dashboard` |
+| Parent | `parent@classcore.lk` | `parent123` | `/parent/dashboard` |
+
+## Backend Accounts and Authentication
 
 The backend does not guarantee demo accounts in a fresh database. Use accounts
 already present in the configured database or register a user. The

@@ -28,10 +28,10 @@ The project includes a React frontend and a FastAPI backend backed by SQLite.
 
 | Role | Main capabilities |
 | --- | --- |
-| Administrator | Manage classes, assign/reassign teachers, view teachers and class lists |
-| Teacher | View class students, add schedules, upload material links, submit attendance, view dashboard statistics |
-| Student | View attendance, term marks, enrolled classes, fees, submitted marks, and SAFE Box status |
-| Parent | View linked child information, attendance summary, term marks, fees, and SAFE Box status |
+| Administrator | Manage teachers, students, parents, academic structure, schedules, alerts, and risk rules |
+| Teacher | Manage class attendance, marks, quizzes, and study materials for assigned classes |
+| Student | View class resources and quizzes, submit marks, and view personal academic data |
+| Parent | View only linked students, their schedules, materials, marks, and risk information |
 
 ## Main Features
 
@@ -45,19 +45,18 @@ The project includes a React frontend and a FastAPI backend backed by SQLite.
 - Fee payment records in Sri Lankan Rupees (LKR)
 - Parent/child monitoring
 - SAFE Box academic-risk calculation
+- Quiz question bank and server-side scoring
+- Persistent frontend-service API under `/api`
 - Responsive React interface
 
-## SAFE Box Risk Status
+## Risk Monitoring
 
-The SAFE Box algorithm uses attendance and term marks:
-
-| Status | Condition |
-| --- | --- |
-| High Risk | Attendance is below 75%, or average term marks are below 40 |
-| Medium Risk | Attendance is between 75% and 85%, or latest term average dropped by more than 15 points |
-| Safe | Attendance is above 85% and average term marks are at least 50 |
-
-If no attendance sessions exist, attendance is treated as 0% for risk calculation.
+The legacy student SAFE Box endpoint calculates status from attendance and
+term marks, using the thresholds implemented in `backend/safebox.py`. The
+frontend-compatible API also provides administrator-managed risk rules at
+`/api/risk-rules`; these are stored in the database and applied when
+compatibility attendance or marks are updated. The two paths are retained for
+backward compatibility and may use different thresholds.
 
 ## Project Structure
 
@@ -69,6 +68,8 @@ SmartTutionManagementSystem/
 │   ├── dependencies.py      # Authentication and role dependencies
 │   ├── database.py          # SQLAlchemy and SQLite configuration
 │   ├── models.py            # Database models
+│   ├── compat_models.py     # Persistent records for frontend-only domains
+│   ├── frontend_api.py      # API contract consumed by frontend/src/services/api.js
 │   ├── schemas.py           # Pydantic request/response schemas
 │   ├── safebox.py           # SAFE Box calculation
 │   ├── routers/
@@ -161,28 +162,45 @@ Frontend URL:
 
 - http://127.0.0.1:5173
 
-## Demo Accounts
+## Accounts and Authentication
 
-Use existing database accounts for testing, or register a user through `/register`.
+The backend does not guarantee demo accounts in a fresh database. Use accounts
+already present in the configured database or register a user. The
+frontend-compatible registration route supports student, teacher, and parent
+roles; administrator accounts must be provisioned by an administrator.
 
-| Role | Example email | Example password |
-| --- | --- | --- |
-| Administrator | admin@test.com | password123 |
-| Teacher | teacher@test.com | password123 |
-| Student | student@test.com | password123 |
-| Parent | parent@test.com | password123 |
-
-Demo credentials are only suitable for local development. The registered account must have the matching role and, for teacher/student/parent dashboards, a corresponding profile record in the SQLite database.
+`POST /api/auth/login` accepts an email address or student ID and password. It
+returns a `{ "user": ..., "token": ... }` response and sets an HttpOnly
+`classcore_access_token` cookie for `/api` requests. API clients can use the
+returned token or the cookie to authenticate protected requests. Protected
+routes enforce role restrictions and scope teacher, student, and parent
+access to their assigned classes or linked children.
 
 ## Frontend Configuration
 
-The frontend API base URL can be configured with:
+The backend exposes the frontend service contract below `/api`. The existing
+frontend service client uses the relative `/api` path, but still selects
+in-memory mock data (`USE_MOCK = true`). Therefore, the current UI does not
+send its service calls to the backend. The frontend was intentionally left
+unchanged; enable its real API mode before expecting backend-backed UI data.
 
-```text
-VITE_API_BASE_URL=http://127.0.0.1:8000
+To use relative `/api` requests, serve the frontend and backend through the
+same origin or configure a development reverse proxy. The current Vite
+configuration does not proxy `/api`, and `VITE_API_BASE_URL` is not read by the
+existing service client.
+
+The backend database URL can be set independently in the backend terminal:
+
+```powershell
+$env:DATABASE_URL = "sqlite:///./tuition.db"
 ```
 
-Create `frontend/.env` if a custom backend address is required. The default API address is `http://localhost:8000`.
+When unset, the backend uses SQLite at `backend/tuition.db`. The compatibility
+API persists frontend-shaped records in the `frontend_records` table and
+settings such as risk rules in `frontend_settings`. On reads, it also imports
+available legacy SQL records into the compatibility format. Not every
+compatibility write is mirrored to every legacy SQL model; use the `/api`
+routes consistently for data managed through the frontend-compatible service.
 
 ## Production Build
 
@@ -205,6 +223,32 @@ npm run preview   # Preview the production build
 The root package scripts do not start or manage the Python backend.
 
 ## API Overview
+
+The original role-specific routes (`/admin/*`, `/teacher/*`, `/student/*`,
+`/parent/*`) and the original `/register` and `/login` routes remain available.
+The `/api/*` routes implement the paths used by the existing frontend service
+client. These routes return JSON and require authentication except for
+registration and login.
+
+| Resource | Endpoints | Access |
+| --- | --- | --- |
+| Authentication | `/api/auth/register`, `/api/auth/login`, `/api/auth/change-password`, `/api/auth/forgot-password` | Public registration/login; signed-in user for password change |
+| People and academic structure | CRUD at `/api/teachers`, `/api/students`, `/api/parents`, `/api/grades`, `/api/subjects`, `/api/classes`; `/api/academic-structure`; `/api/students/{id}/details`; parent link/unlink routes | Role-limited; writes generally admin-only |
+| Schedules and materials | CRUD at `/api/schedules` and `/api/study-materials` | Read access scoped to assigned classes or linked students; teachers can manage materials for their classes |
+| Attendance and risk | `/api/attendance`, `/api/attendance/batch`, `/api/risk-rules` | Attendance for admin/assigned teachers; risk-rule management for admin |
+| Alerts | `/api/alerts`, `/api/alerts/{id}/resend` | Admin reads and sends; admin/teacher can create alert records |
+| Marks | `/api/marks/verification-queue`, `/api/marks/student-submission`, `/api/marks/student-submissions`, `/api/marks/teacher-entry`; verify/reject routes under `/api/marks/verification-queue/{id}` | Students submit their own marks; teachers/admin review or enter marks, scoped to assigned classes |
+| Quizzes | `/api/quizzes`, `/api/quizzes/{id}/questions`, `/api/quizzes/submit`, `/api/question-bank`, `/api/quiz-submissions` | Students take assigned quizzes; teachers/admin manage quizzes and question banks |
+
+CRUD collections support `GET` list, `GET /{id}`, `POST`, `PUT /{id}`, and
+`DELETE /{id}` where listed. Administrators can also toggle status with
+`PATCH /api/teachers/{id}/toggle-status` and
+`PATCH /api/students/{id}/toggle-status`.
+
+Password-reset requests and alert re-sending return HTTP 503 until an email/SMS
+delivery provider is configured. Study materials persist metadata and a
+supplied URL. Student mark submissions may retain the frontend's base64 data
+URL in `reportCardUrl`; no external file-storage service is configured.
 
 ### Authentication
 
@@ -251,7 +295,8 @@ The root package scripts do not start or manage the Python backend.
 | --- | --- | --- |
 | GET | `/parent/dashboard` | View linked child's progress, attendance, marks, and fees |
 
-Include the returned JWT token as a bearer token for protected endpoints:
+The returned JWT can be used to authenticate protected endpoints when the
+session cookie is not used.
 
 ```text
 Authorization: Bearer <access_token>
@@ -279,39 +324,37 @@ The SQLAlchemy models cover:
 - Study materials
 - Term marks
 - Fee payments
+- Frontend compatibility records and settings (`frontend_records` and
+  `frontend_settings`)
 
-## Current Implementation Status
+## Backend Compatibility Status
 
-Implemented:
+The backend exposes the `/api` service paths used by the existing frontend,
+including authenticated CRUD, attendance, configurable risk rules, alert
+records, marks review, quizzes, parent-child links, and study materials. These
+compatibility records are persistent in the configured database. Existing
+role-specific routes remain available as well.
 
-- Authentication and JWT authorization
-- Role-protected API routes
-- Admin class and teacher views
-- Teacher schedule, attendance, material, and dashboard operations
-- Student marks, attendance, classes, fees, dashboard, and SAFE Box operations
-- Parent dashboard
-- React role-based routing and dashboards
+The existing frontend was intentionally left unchanged. Its service client
+still selects in-memory mock data (`USE_MOCK = true`), and the current Vite
+configuration does not proxy `/api`. Consequently, the backend API is ready
+for same-origin or reverse-proxied requests, but the current frontend runtime
+will continue using mock data until that frontend configuration is changed.
 
-Not implemented or limited:
-
-- Password recovery
-- Password change
-- Full student, teacher, and parent CRUD in the frontend
-- Grade and subject CRUD
-- General schedule CRUD outside class-specific teacher operations
-- Risk-rule editing
-- Alert history and alert sending
-- Detailed student-profile backend endpoint
-- Quiz storage and quiz-generation API are not integrated into a complete student/teacher quiz workflow
-- Multiple-parent-child selection; the parent endpoint currently uses the first linked child
+External email/SMS delivery and external file storage are not configured.
+Password-reset and alert re-send operations report service errors rather than
+claiming those external actions succeeded. Compatibility data is persisted
+separately from most legacy ORM records; changes made through one API surface
+are not guaranteed to appear in every other legacy endpoint.
 
 ## Development Notes
 
 - Replace the hard-coded JWT secret in `backend/auth.py` before deployment.
-- Configure CORS for the final frontend origin.
+- Configure CORS for the final frontend origin. The current backend allows the
+  local Vite origins `http://localhost:5173` and `http://127.0.0.1:5173`.
 - Do not use SQLite or demo credentials as the sole production database/security setup.
 - Use HTTPS and environment variables for secrets in a deployed environment.
-- The frontend currently communicates directly with FastAPI; no reverse proxy is configured.
+- The Vite development server does not currently proxy `/api` to FastAPI.
 
 ## License
 

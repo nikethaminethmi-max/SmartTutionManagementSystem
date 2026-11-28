@@ -1,0 +1,65 @@
+[
+  {
+    "id": "PAR-001",
+    "fullName": "Chaminda Silva",
+    "phone": "077 456 7890",
+    "email": "parent@classcore.lk",
+    "nic": "197812304561",
+    "occupation": "Bank Manager",
+    "linkedStudentIds": ["ST-2026-0001", "ST-2026-0005"]
+  },
+  {
+    "id": "PAR-002",
+    "fullName": "Nalaka Bandara",
+    "phone": "071 223 3445",
+    "email": "nalaka.b@example.com",
+    "nic": "198034509871",
+    "occupation": "Engineer",
+    "linkedStudentIds": ["ST-2026-0002"]
+  },
+  {
+    "id": "PAR-003",
+    "fullName": "Mangala Wijesinghe",
+    "phone": "077 445 5667",
+    "email": "mangala.w@example.com",
+    "nic": "198256701234",
+    "occupation": "Accountant",
+    "linkedStudentIds": ["ST-2026-0004"]
+  },
+  {
+    "id": "PAR-004",
+    "fullName": "Sunil Gunawardena",
+    "phone": "076 778 8990",
+    "email": "sunil.g@example.com",
+    "nic": "197545607890",
+    "occupation": "Business Owner",
+    "linkedStudentIds": ["ST-2026-0006", "ST-2026-0010"]
+  },
+  {
+    "id": "PAR-005",
+    "fullName": "Pradeep Jayasuriya",
+    "phone": "071 990 0112",
+    "email": "pradeep.j@example.com",
+    "nic": "197923405678",
+    "occupation": "Architect",
+    "linkedStudentIds": ["ST-2026-0007"]
+  },
+  {
+    "id": "PAR-006",
+    "fullName": "Saman Kumara",
+    "phone": "077 334 4556",
+    "email": "saman.k@example.com",
+    "nic": "198112307891",
+    "occupation": "Teacher",
+    "linkedStudentIds": ["ST-2026-0008"]
+  },
+  {
+    "id": "PAR-007",
+    "fullName": "Nimal Rathnayake",
+    "phone": "075 556 6778",
+    "email": "nimal.r@example.com",
+    "nic": "197634501234",
+    "occupation": "Government Officer",
+    "linkedStudentIds": ["ST-2026-0009"]
+  }
+]

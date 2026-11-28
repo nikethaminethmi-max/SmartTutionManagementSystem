@@ -277,7 +277,7 @@ const Login = () => {
     const newFieldErrors = { identifier: '', password: '' };
 
     if (!formData.identifier.trim()) {
-      newFieldErrors.identifier = '      Enter your email address';
+      newFieldErrors.identifier = 'Enter your email or Student ID';
       hasErrors = true;
     }
     if (!formData.password) {
@@ -302,8 +302,8 @@ const Login = () => {
       const role = authenticatedUser?.role;
       const destination = from || ROLE_DASHBOARDS[role] || '/login';
       navigate(destination, { replace: true });
-    } catch (error) {
-      setError(error.message || 'Unable to sign in.');
+    } catch {
+      setError('Invalid credentials');
     } finally {
       setIsSubmitting(false);
     }
@@ -391,7 +391,7 @@ const Login = () => {
                 htmlFor="identifier"
                 className="mb-1.5 block text-sm font-medium text-[#334155]"
               >
-                Email address
+                Email or Student ID
               </label>
               <input
                 id="identifier"
@@ -457,6 +457,12 @@ const Login = () => {
               )}
 
               <div className="mt-1.5 text-right">
+                <Link
+                  to="/forgot-password"
+                  className="text-sm font-medium text-[#2E5A88] underline underline-offset-2 hover:text-[#234A73] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2E5A88] rounded"
+                >
+                  Forgot password?
+                </Link>
               </div>
             </div>
 

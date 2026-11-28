@@ -1,0 +1,62 @@
+[
+  {
+    "id": "TCH-001",
+    "name": "Nimal Perera",
+    "email": "teacher@classcore.lk",
+    "phone": "077 234 5678",
+    "subjects": ["Mathematics", "Science"],
+    "classes": ["Grade 10-A", "Grade 11-B"],
+    "status": "active",
+    "joinedDate": "15/01/2023"
+  },
+  {
+    "id": "TCH-002",
+    "name": "Kumari Fernando",
+    "email": "teacher2@classcore.lk",
+    "phone": "077 567 8901",
+    "subjects": ["English Language", "ICT"],
+    "classes": ["Grade 10-B", "Grade 11-A"],
+    "status": "active",
+    "joinedDate": "01/03/2023"
+  },
+  {
+    "id": "TCH-003",
+    "name": "Sunil Shantha",
+    "email": "sunil.s@classcore.lk",
+    "phone": "071 889 2234",
+    "subjects": ["Mathematics"],
+    "classes": ["Grade 11-A", "Grade 11-B"],
+    "status": "active",
+    "joinedDate": "10/06/2023"
+  },
+  {
+    "id": "TCH-004",
+    "name": "Deepika Gunawardena",
+    "email": "deepika.g@classcore.lk",
+    "phone": "072 445 1198",
+    "subjects": ["Science"],
+    "classes": ["Grade 10-A", "Grade 10-B"],
+    "status": "active",
+    "joinedDate": "15/08/2023"
+  },
+  {
+    "id": "TCH-005",
+    "name": "Rohan Dissanayake",
+    "email": "rohan.d@classcore.lk",
+    "phone": "076 332 9981",
+    "subjects": ["History", "Civics"],
+    "classes": ["Grade 10-A", "Grade 11-A"],
+    "status": "active",
+    "joinedDate": "01/11/2023"
+  },
+  {
+    "id": "TCH-006",
+    "name": "Anoma Wickramasinghe",
+    "email": "anoma.w@classcore.lk",
+    "phone": "078 112 4455",
+    "subjects": ["Commerce", "Accounting"],
+    "classes": ["Grade 11-B"],
+    "status": "inactive",
+    "joinedDate": "12/02/2024"
+  }
+]

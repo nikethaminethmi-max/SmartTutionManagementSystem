@@ -1,0 +1,50 @@
+[
+  {
+    "id": "MAT-001",
+    "title": "Algebra Formulae & Quadratic Equations Summary Sheet",
+    "subject": "Mathematics",
+    "classGrade": "Grade 10-A",
+    "uploadedBy": "Nimal Perera",
+    "uploadDate": "2026-11-10",
+    "fileName": "Algebra_Formulas_2026.pdf",
+    "fileSize": "2.4 MB",
+    "downloads": 34,
+    "description": "Essential formulas and worked step-by-step examples for Grade 10 O/L preparation."
+  },
+  {
+    "id": "MAT-002",
+    "title": "Geometry Theorems Quick Revision Guide",
+    "subject": "Mathematics",
+    "classGrade": "Grade 10-A",
+    "uploadedBy": "Nimal Perera",
+    "uploadDate": "2026-11-04",
+    "fileName": "Geometry_Theorems_Guide.pdf",
+    "fileSize": "4.1 MB",
+    "downloads": 28,
+    "description": "Circles, tangents, cyclic quadrilaterals with accompanying practice theorem proofs."
+  },
+  {
+    "id": "MAT-003",
+    "title": "Plant & Animal Cell Biology Lab Guide",
+    "subject": "Science",
+    "classGrade": "Grade 11-B",
+    "uploadedBy": "Nimal Perera",
+    "uploadDate": "2026-10-28",
+    "fileName": "Cell_Biology_Lab_Manual.pdf",
+    "fileSize": "5.6 MB",
+    "downloads": 42,
+    "description": "Detailed microscopy diagram labels, cell organelle functions, and past paper MCQs."
+  },
+  {
+    "id": "MAT-004",
+    "title": "Past Paper Collection 2020-2025 (Model Answers)",
+    "subject": "Science",
+    "classGrade": "Grade 11-B",
+    "uploadedBy": "Nimal Perera",
+    "uploadDate": "2026-10-15",
+    "fileName": "Science_Past_Papers_Pack.pdf",
+    "fileSize": "8.2 MB",
+    "downloads": 56,
+    "description": "Model answers and marking scheme rubrics for O/L Science syllabus."
+  }
+]

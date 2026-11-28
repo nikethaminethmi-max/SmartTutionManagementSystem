@@ -1,0 +1,90 @@
+[
+  {
+    "id": "SCH-001",
+    "classId": "CLS-001",
+    "className": "Grade 10-A",
+    "subject": "Mathematics",
+    "teacherName": "Nimal Perera",
+    "day": "Monday",
+    "startTime": "08:30",
+    "endTime": "10:30",
+    "location": "Hall A (1st Floor)"
+  },
+  {
+    "id": "SCH-002",
+    "classId": "CLS-001",
+    "className": "Grade 10-A",
+    "subject": "Science",
+    "teacherName": "Nimal Perera",
+    "day": "Tuesday",
+    "startTime": "10:45",
+    "endTime": "12:45",
+    "location": "Science Lab 1"
+  },
+  {
+    "id": "SCH-003",
+    "classId": "CLS-002",
+    "className": "Grade 10-B",
+    "subject": "English Language",
+    "teacherName": "Kumari Fernando",
+    "day": "Wednesday",
+    "startTime": "08:30",
+    "endTime": "10:30",
+    "location": "Hall B (1st Floor)"
+  },
+  {
+    "id": "SCH-004",
+    "classId": "CLS-003",
+    "className": "Grade 11-A",
+    "subject": "Mathematics",
+    "teacherName": "Nimal Perera",
+    "day": "Thursday",
+    "startTime": "13:30",
+    "endTime": "15:30",
+    "location": "Hall A (1st Floor)"
+  },
+  {
+    "id": "SCH-005",
+    "classId": "CLS-003",
+    "className": "Grade 11-A",
+    "subject": "ICT",
+    "teacherName": "Kumari Fernando",
+    "day": "Friday",
+    "startTime": "09:00",
+    "endTime": "11:00",
+    "location": "Computer Lab 2"
+  },
+  {
+    "id": "SCH-006",
+    "classId": "CLS-004",
+    "className": "Grade 11-B",
+    "subject": "Science",
+    "teacherName": "Kasun Dharmasena",
+    "day": "Saturday",
+    "startTime": "08:00",
+    "endTime": "11:00",
+    "location": "Main Auditorium"
+  },
+  {
+    "id": "SCH-007",
+    "classId": "CLS-001",
+    "className": "Grade 10-A",
+    "subject": "ICT",
+    "teacherName": "Kumari Fernando",
+    "day": "Saturday",
+    "startTime": "13:00",
+    "endTime": "15:00",
+    "location": "Computer Lab 1"
+  },
+  {
+    "id": "SCH-008",
+    "classId": "CLS-002",
+    "className": "Grade 10-B",
+    "subject": "Mathematics",
+    "teacherName": "Dilan Senanayake",
+    "day": "Sunday",
+    "startTime": "09:00",
+    "endTime": "12:00",
+    "location": "Hall C (2nd Floor)"
+  }
+]

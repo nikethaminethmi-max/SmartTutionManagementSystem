@@ -1,0 +1,67 @@
+[
+  {
+    "id": "USR-001",
+    "email": "admin@classcore.lk",
+    "password": "admin123",
+    "role": "admin",
+    "name": "Ruwan Jayawardena",
+    "avatar": null,
+    "phone": "0771234567"
+  },
+  {
+    "id": "USR-002",
+    "email": "teacher@classcore.lk",
+    "password": "teacher123",
+    "role": "teacher",
+    "name": "Nimal Perera",
+    "avatar": null,
+    "phone": "0772345678",
+    "subjects": ["Mathematics", "Science"],
+    "classes": ["Grade 10-A", "Grade 11-B"]
+  },
+  {
+    "id": "USR-003",
+    "email": "student@classcore.lk",
+    "studentId": "ST-2026-0001",
+    "password": "student123",
+    "role": "student",
+    "name": "Kasun Silva",
+    "avatar": null,
+    "phone": "0773456789",
+    "class": "Grade 10-A",
+    "subjects": ["Mathematics", "Science", "English", "ICT"]
+  },
+  {
+    "id": "USR-004",
+    "email": "parent@classcore.lk",
+    "password": "parent123",
+    "role": "parent",
+    "name": "Chaminda Silva",
+    "avatar": null,
+    "phone": "0774567890",
+    "linkedStudents": ["USR-003"]
+  },
+  {
+    "id": "USR-005",
+    "email": "teacher2@classcore.lk",
+    "password": "teacher123",
+    "role": "teacher",
+    "name": "Kumari Fernando",
+    "avatar": null,
+    "phone": "0775678901",
+    "subjects": ["English", "ICT"],
+    "classes": ["Grade 10-B", "Grade 11-A"]
+  },
+  {
+    "id": "USR-006",
+    "email": "student2@classcore.lk",
+    "studentId": "ST-2026-0002",
+    "password": "student123",
+    "role": "student",
+    "name": "Amaya Bandara",
+    "avatar": null,
+    "phone": "0776789012",
+    "class": "Grade 10-A",
+    "subjects": ["Mathematics", "Science", "English"]
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "grades": [
+    { "id": "GRD-10", "name": "Grade 10", "level": 10, "studentCount": 16 },
+    { "id": "GRD-11", "name": "Grade 11", "level": 11, "studentCount": 14 }
+  ],
+  "subjects": [
+    { "id": "SUB-01", "name": "Mathematics", "code": "MATH", "grades": ["Grade 10", "Grade 11"], "assignedTeachers": ["Nimal Perera", "Sunil Shantha"] },
+    { "id": "SUB-02", "name": "Science", "code": "SCI", "grades": ["Grade 10", "Grade 11"], "assignedTeachers": ["Nimal Perera", "Deepika Gunawardena"] },
+    { "id": "SUB-03", "name": "English Language", "code": "ENG", "grades": ["Grade 10", "Grade 11"], "assignedTeachers": ["Kumari Fernando"] },
+    { "id": "SUB-04", "name": "ICT", "code": "ICT", "grades": ["Grade 10", "Grade 11"], "assignedTeachers": ["Kumari Fernando"] },
+    { "id": "SUB-05", "name": "History", "code": "HIST", "grades": ["Grade 10", "Grade 11"], "assignedTeachers": ["Rohan Dissanayake"] },
+    { "id": "SUB-06", "name": "Commerce", "code": "COMM", "grades": ["Grade 11"], "assignedTeachers": ["Anoma Wickramasinghe"] },
+    { "id": "SUB-07", "name": "Accounting", "code": "ACC", "grades": ["Grade 11"], "assignedTeachers": ["Anoma Wickramasinghe"] }
+  ],
+  "classes": [
+    {
+      "id": "CLS-001",
+      "name": "Grade 10-A",
+      "grade": "Grade 10",
+      "room": "Room 201",
+      "primaryTeacher": "Nimal Perera",
+      "capacity": 30,
+      "enrolledCount": 10,
+      "subjectAssignments": [
+        { "subject": "Mathematics", "teacher": "Nimal Perera" },
+        { "subject": "Science", "teacher": "Nimal Perera" },
+        { "subject": "English Language", "teacher": "Kumari Fernando" }
+      ]
+    },
+    {
+      "id": "CLS-002",
+      "name": "Grade 10-B",
+      "grade": "Grade 10",
+      "room": "Room 202",
+      "primaryTeacher": "Kumari Fernando",
+      "capacity": 30,
+      "enrolledCount": 6,
+      "subjectAssignments": [
+        { "subject": "English Language", "teacher": "Kumari Fernando" },
+        { "subject": "Science", "teacher": "Deepika Gunawardena" },
+        { "subject": "ICT", "teacher": "Kumari Fernando" }
+      ]
+    },
+    {
+      "id": "CLS-003",
+      "name": "Grade 11-A",
+      "grade": "Grade 11",
+      "room": "Room 301",
+      "primaryTeacher": "Kumari Fernando",
+      "capacity": 30,
+      "enrolledCount": 7,
+      "subjectAssignments": [
+        { "subject": "Mathematics", "teacher": "Sunil Shantha" },
+        { "subject": "ICT", "teacher": "Kumari Fernando" },
+        { "subject": "History", "teacher": "Rohan Dissanayake" }
+      ]
+    },
+    {
+      "id": "CLS-004",
+      "name": "Grade 11-B",
+      "grade": "Grade 11",
+      "room": "Science Lab 1",
+      "primaryTeacher": "Nimal Perera",
+      "capacity": 30,
+      "enrolledCount": 7,
+      "subjectAssignments": [
+        { "subject": "Mathematics", "teacher": "Sunil Shantha" },
+        { "subject": "Science", "teacher": "Nimal Perera" },
+        { "subject": "Commerce", "teacher": "Anoma Wickramasinghe" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "attendanceRecords": [
+    { "id": "ATT-001", "studentId": "ST-2026-0001", "date": "2026-11-14", "subject": "Mathematics", "status": "present", "remarks": "On time" },
+    { "id": "ATT-002", "studentId": "ST-2026-0001", "date": "2026-11-12", "subject": "Science", "status": "present", "remarks": "Active participation" },
+    { "id": "ATT-003", "studentId": "ST-2026-0001", "date": "2026-11-09", "subject": "English Language", "status": "late", "remarks": "Late by 15 mins" },
+    { "id": "ATT-004", "studentId": "ST-2026-0001", "date": "2026-11-07", "subject": "ICT", "status": "present", "remarks": "Completed practical" },
+    { "id": "ATT-005", "studentId": "ST-2026-0001", "date": "2026-11-05", "subject": "Mathematics", "status": "present", "remarks": "On time" },
+    { "id": "ATT-006", "studentId": "ST-2026-0001", "date": "2026-11-02", "subject": "Science", "status": "absent", "remarks": "Medical note submitted" },
+    { "id": "ATT-007", "studentId": "ST-2026-0001", "date": "2026-10-30", "subject": "English Language", "status": "present", "remarks": "On time" },
+    { "id": "ATT-008", "studentId": "ST-2026-0001", "date": "2026-10-26", "subject": "ICT", "status": "present", "remarks": "On time" }
+  ],
+  "marksRecords": [
+    { "id": "MRK-001", "studentId": "ST-2026-0001", "subject": "Mathematics", "assessmentType": "Monthly Test", "examName": "Algebra & Geometry Test", "date": "2026-11-10", "marks": 82, "total": 100, "grade": "A" },
+    { "id": "MRK-002", "studentId": "ST-2026-0001", "subject": "Science", "assessmentType": "Term Exam", "examName": "Term 2 Evaluation", "date": "2026-10-25", "marks": 75, "total": 100, "grade": "B" },
+    { "id": "MRK-003", "studentId": "ST-2026-0001", "subject": "English Language", "assessmentType": "Monthly Test", "examName": "Essay & Grammar Review", "date": "2026-10-15", "marks": 88, "total": 100, "grade": "A" },
+    { "id": "MRK-004", "studentId": "ST-2026-0001", "subject": "ICT", "assessmentType": "Monthly Test", "examName": "Python Basics Practical", "date": "2026-10-08", "marks": 91, "total": 100, "grade": "A" }
+  ],
+  "quizResults": [
+    { "id": "QZ-001", "studentId": "ST-2026-0001", "quizTitle": "Quadratic Equations Quick Quiz", "subject": "Mathematics", "date": "2026-11-13", "score": 18, "maxScore": 20, "percentage": 90, "status": "Passed" },
+    { "id": "QZ-002", "studentId": "ST-2026-0001", "quizTitle": "Periodic Table Fundamentals", "subject": "Science", "date": "2026-11-06", "score": 15, "maxScore": 20, "percentage": 75, "status": "Passed" },
+    { "id": "QZ-003", "studentId": "ST-2026-0001", "quizTitle": "Passive Voice & Direct Speech", "subject": "English Language", "date": "2026-10-28", "score": 16, "maxScore": 20, "percentage": 80, "status": "Passed" },
+    { "id": "QZ-004", "studentId": "ST-2026-0001", "quizTitle": "Logic Gates & Boolean Algebra", "subject": "ICT", "date": "2026-10-18", "score": 20, "maxScore": 20, "percentage": 100, "status": "Passed" }
+  ],
+  "riskHistory": [
+    {
+      "id": "RH-001",
+      "studentId": "ST-2026-0001",
+      "date": "2026-11-10",
+      "prevStatus": "warning",
+      "newStatus": "safe",
+      "attendance": 88,
+      "marks": 74,
+      "reason": "Attendance improved to 88% and Maths test score rose to 82%"
+    },
+    {
+      "id": "RH-002",
+      "studentId": "ST-2026-0001",
+      "date": "2026-10-15",
+      "prevStatus": "at-risk",
+      "newStatus": "warning",
+      "attendance": 76,
+      "marks": 58,
+      "reason": "Science marks improved past 50% threshold"
+    },
+    {
+      "id": "RH-003",
+      "studentId": "ST-2026-0001",
+      "date": "2026-09-20",
+      "prevStatus": "not-enough-data",
+      "newStatus": "at-risk",
+      "attendance": 55,
+      "marks": 38,
+      "reason": "Initial evaluation showed attendance under 60% with failed monthly quiz"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ from database import engine, get_db
 import models
 import schemas
 import auth
+from frontend_api import router as frontend_api_router
 
 # ── Phase 2: Role-based API routers ─────────────────────────────────────────
 from routers import admin as admin_router
@@ -37,6 +38,7 @@ app.include_router(admin_router.router)    # /admin/*
 app.include_router(teacher_router.router)  # /teacher/*
 app.include_router(student_router.router)  # /student/*
 app.include_router(parent_router.router)   # /parent/*  (Phase 5)
+app.include_router(frontend_api_router)  # /api/* (existing frontend service contract)
 
 
 # ── Public routes (existing — do not modify) ─────────────────────────────────
@@ -93,51 +95,3 @@ def login(user_credentials: schemas.UserLogin, db: Session = Depends(get_db)):
     
     # 4. Send token back to React
     return {"access_token": access_token, "token_type": "bearer", "role": user.role}
-@app.get("/student/{student_id}/safebox")
-def calculate_risk_status(student_id: int, db: Session = Depends(get_db)):
-    # Calculate Attendance Percentage
-    total_classes = db.query(models.Attendance).filter(models.Attendance.student_id == student_id).count()
-    present_classes = db.query(models.Attendance).filter(
-        models.Attendance.student_id == student_id, 
-        models.Attendance.status == "Present"
-    ).count()
-    attendance_pct = (present_classes / total_classes * 100) if total_classes > 0 else 100
-
-    # Calculate Average Term Marks
-    marks_records = db.query(models.Term_Test_Mark).filter(models.Term_Test_Mark.student_id == student_id).all()
-    avg_marks = sum([m.marks for m in marks_records]) / len(marks_records) if marks_records else 100
-
-    # Apply Predefined Rules
-    if attendance_pct < 60 or avg_marks < 40:
-        status = "At Risk"
-        color = "danger" # Maps to Bootstrap Red
-        # Note: In production, trigger Twilio/SendGrid email to linked parent here
-    elif 60 <= attendance_pct <= 79 or 40 <= avg_marks <= 49:
-        status = "Warning"
-        color = "warning" # Maps to Bootstrap Yellow
-    else:
-        status = "Safe"
-        color = "success" # Maps to Bootstrap Green
-        
-    return {
-        "attendance": round(attendance_pct, 1), 
-        "average_marks": round(avg_marks, 1), 
-        "risk_status": status, 
-        "color": color
-    }
-
-import random
-
-@app.get("/classes/{class_id}/quiz/generate")
-def generate_randomized_quiz(class_id: int, db: Session = Depends(get_db)):
-    # Fetch all available questions for this specific class/subject
-    all_questions = db.query(models.Question).filter(models.Question.class_id == class_id).all()
-    
-    # Shuffle and select exactly 10 questions per student attempt
-    if len(all_questions) >= 10:
-        selected_questions = random.sample(all_questions, 10)
-    else:
-        # Fallback if the bank has less than 10 questions
-        selected_questions = all_questions 
-        
-    return {"quiz_questions": selected_questions}

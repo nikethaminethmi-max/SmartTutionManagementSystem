@@ -1,0 +1,62 @@
+[
+  {
+    "id": "VER-001",
+    "studentId": "ST-2026-0001",
+    "studentName": "Kasun Silva",
+    "classGrade": "Grade 10-A",
+    "subject": "Mathematics",
+    "assessmentType": "Monthly Test",
+    "testName": "Term 2 Mid-Evaluation",
+    "submittedMarks": 84,
+    "maxMarks": 100,
+    "submissionDate": "2026-11-15",
+    "status": "pending",
+    "reportCardUrl": "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=80",
+    "notes": "Verified by school head signature on paper."
+  },
+  {
+    "id": "VER-002",
+    "studentId": "ST-2026-0002",
+    "studentName": "Amaya Bandara",
+    "classGrade": "Grade 10-A",
+    "subject": "Mathematics",
+    "assessmentType": "Monthly Test",
+    "testName": "October Algebra Test",
+    "submittedMarks": 65,
+    "maxMarks": 100,
+    "submissionDate": "2026-11-14",
+    "status": "pending",
+    "reportCardUrl": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80",
+    "notes": "Uploaded terminal report card slip."
+  },
+  {
+    "id": "VER-003",
+    "studentId": "ST-2026-0003",
+    "studentName": "Dinesh Rajapaksa",
+    "classGrade": "Grade 10-A",
+    "subject": "Mathematics",
+    "assessmentType": "Term Exam",
+    "testName": "Term 1 Final Examination",
+    "submittedMarks": 34,
+    "maxMarks": 100,
+    "submissionDate": "2026-11-12",
+    "status": "pending",
+    "reportCardUrl": "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=600&q=80",
+    "notes": "Original mark sheet photo attached."
+  },
+  {
+    "id": "VER-004",
+    "studentId": "ST-2026-0008",
+    "studentName": "Ruwan Perera",
+    "classGrade": "Grade 11-B",
+    "subject": "Science",
+    "assessmentType": "Monthly Test",
+    "testName": "Physics Waves & Optics Test",
+    "submittedMarks": 45,
+    "maxMarks": 100,
+    "submissionDate": "2026-11-10",
+    "status": "verified",
+    "reportCardUrl": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80",
+    "notes": "Approved by Nimal Perera."
+  }
+]

@@ -61,17 +61,7 @@ const DashboardLayout = ({ role }) => {
           <div className="mx-auto max-w-[1200px]">
             <Breadcrumbs />
             <ErrorBoundary>
-              {location.pathname === `/${role}/dashboard` ? (
-                <Outlet />
-              ) : (
-                <section className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
-                  <h1 className="text-lg font-semibold">This screen is not connected yet</h1>
-                  <p className="mt-2 text-sm">
-                    The FastAPI backend does not currently provide the data or actions required for this screen.
-                    It has been disabled to avoid showing demo or placeholder data.
-                  </p>
-                </section>
-              )}
+              <Outlet />
             </ErrorBoundary>
           </div>
         </main>
@@ -87,3 +77,4 @@ const DashboardLayout = ({ role }) => {
 };
 
 export default DashboardLayout;
+

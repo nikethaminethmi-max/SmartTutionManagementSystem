@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from './ProtectedRoute';
 import Login from '../pages/auth/Login';
 import Register from '../pages/auth/Register';
+import ForgotPassword from '../pages/auth/ForgotPassword';
 import Forbidden403 from '../pages/shared/Forbidden403';
 import NotFound404 from '../pages/shared/NotFound404';
 import Profile from '../pages/shared/Profile';
@@ -13,7 +14,7 @@ import DashboardLayout from '../layouts/DashboardLayout';
 import { lazy, Suspense } from 'react';
 import { Loader2 } from 'lucide-react';
 
-const BackendDashboard = lazy(() => import('../pages/shared/BackendDashboard'));
+const AdminDashboard = lazy(() => import('../pages/admin/AdminDashboard'));
 const Teachers = lazy(() => import('../pages/admin/Teachers'));
 const GradesClasses = lazy(() => import('../pages/admin/GradesClasses'));
 const Students = lazy(() => import('../pages/admin/Students'));
@@ -22,17 +23,20 @@ const Schedules = lazy(() => import('../pages/admin/Schedules'));
 const RiskRules = lazy(() => import('../pages/admin/RiskRules'));
 const AlertLog = lazy(() => import('../pages/admin/AlertLog'));
 const StudentDetail = lazy(() => import('../pages/shared/StudentDetail'));
+const TeacherDashboard = lazy(() => import('../pages/teacher/TeacherDashboard'));
 const TeacherAttendance = lazy(() => import('../pages/teacher/TeacherAttendance'));
 const TeacherMarks = lazy(() => import('../pages/teacher/TeacherMarks'));
 const TeacherQuizzes = lazy(() => import('../pages/teacher/TeacherQuizzes'));
 const TeacherMaterials = lazy(() => import('../pages/teacher/TeacherMaterials'));
 const TeacherNeedsAttention = lazy(() => import('../pages/teacher/TeacherNeedsAttention'));
 const TeacherSchedule = lazy(() => import('../pages/teacher/TeacherSchedule'));
+const StudentDashboard = lazy(() => import('../pages/student/StudentDashboard'));
 const StudentAttendanceMarks = lazy(() => import('../pages/student/StudentAttendanceMarks'));
 const StudentSubmitMarks = lazy(() => import('../pages/student/StudentSubmitMarks'));
 const StudentQuizzes = lazy(() => import('../pages/student/StudentQuizzes'));
 const StudentMaterials = lazy(() => import('../pages/student/StudentMaterials'));
 const StudentSchedule = lazy(() => import('../pages/student/StudentSchedule'));
+const ParentDashboard = lazy(() => import('../pages/parent/ParentDashboard'));
 const ParentAlerts = lazy(() => import('../pages/parent/ParentAlerts'));
 const ParentSchedule = lazy(() => import('../pages/parent/ParentSchedule'));
 
@@ -57,7 +61,7 @@ const AppRoutes = () => {
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/forgot-password" element={<Navigate to="/login" replace />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/403" element={<Forbidden403 />} />
 
       {/* Admin routes */}
@@ -74,7 +78,7 @@ const AppRoutes = () => {
           path="dashboard"
           element={
             <SuspenseWrap>
-              <BackendDashboard role="admin" />
+              <AdminDashboard />
             </SuspenseWrap>
           }
         />
@@ -160,7 +164,7 @@ const AppRoutes = () => {
           path="dashboard"
           element={
             <SuspenseWrap>
-              <BackendDashboard role="teacher" />
+              <TeacherDashboard />
             </SuspenseWrap>
           }
         />
@@ -238,7 +242,7 @@ const AppRoutes = () => {
           path="dashboard"
           element={
             <SuspenseWrap>
-              <BackendDashboard role="student" />
+              <StudentDashboard />
             </SuspenseWrap>
           }
         />
@@ -300,7 +304,7 @@ const AppRoutes = () => {
           path="dashboard"
           element={
             <SuspenseWrap>
-              <BackendDashboard role="parent" />
+              <ParentDashboard />
             </SuspenseWrap>
           }
         />

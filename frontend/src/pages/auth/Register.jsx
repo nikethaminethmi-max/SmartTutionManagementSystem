@@ -168,8 +168,8 @@ const Register = () => {
         'success'
       );
       navigate('/login');
-    } catch (error) {
-      showToast(error.message || 'Registration failed.', 'error');
+    } catch {
+      showToast('Registration failed. Please try again.', 'error');
     } finally {
       setIsSubmitting(false);
     }

@@ -1,0 +1,179 @@
+{
+  "quizzes": [
+    {
+      "id": "QZ-101",
+      "title": "Quadratic Equations & Polynomials",
+      "subject": "Mathematics",
+      "topic": "Algebra",
+      "classGrade": "Grade 10-A",
+      "startDate": "2026-11-10",
+      "endDate": "2026-11-20",
+      "durationMins": 15,
+      "totalMarks": 40,
+      "status": "active",
+      "questionsCount": 10
+    },
+    {
+      "id": "QZ-102",
+      "title": "Cell Biology & Living Systems",
+      "subject": "Science",
+      "topic": "Living Organisms",
+      "classGrade": "Grade 11-B",
+      "startDate": "2026-11-12",
+      "endDate": "2026-11-25",
+      "durationMins": 15,
+      "totalMarks": 40,
+      "status": "active",
+      "questionsCount": 10
+    },
+    {
+      "id": "QZ-103",
+      "title": "Trigonometry & Geometry Review",
+      "subject": "Mathematics",
+      "topic": "Geometry",
+      "classGrade": "Grade 10-A",
+      "startDate": "2026-10-15",
+      "endDate": "2026-10-30",
+      "durationMins": 20,
+      "totalMarks": 40,
+      "status": "closed",
+      "questionsCount": 10
+    }
+  ],
+  "questionBank": [
+    {
+      "id": "QB-001",
+      "subject": "Mathematics",
+      "topic": "Algebra",
+      "question": "What are the roots of the quadratic equation x² - 5x + 6 = 0?",
+      "options": ["x = 2, 3", "x = -2, -3", "x = 1, 6", "x = -1, -6"],
+      "correctOptionIndex": 0,
+      "marks": 4
+    },
+    {
+      "id": "QB-002",
+      "subject": "Mathematics",
+      "topic": "Algebra",
+      "question": "If the discriminant Δ = b² - 4ac > 0 and is a perfect square, the roots are:",
+      "options": ["Real, rational and distinct", "Real and equal", "Non-real complex roots", "Both zero"],
+      "correctOptionIndex": 0,
+      "marks": 4
+    },
+    {
+      "id": "QB-003",
+      "subject": "Mathematics",
+      "topic": "Geometry",
+      "question": "In a right-angled triangle, what is the exact value of sin(30°)?",
+      "options": ["1/2", "√3/2", "1/√2", "1"],
+      "correctOptionIndex": 0,
+      "marks": 4
+    },
+    {
+      "id": "QB-004",
+      "subject": "Science",
+      "topic": "Living Organisms",
+      "question": "Which organelle is universally known as the powerhouse of the eukaryotic cell?",
+      "options": ["Ribosome", "Mitochondria", "Nucleus", "Endoplasmic Reticulum"],
+      "correctOptionIndex": 1,
+      "marks": 4
+    },
+    {
+      "id": "QB-005",
+      "subject": "Science",
+      "topic": "Living Organisms",
+      "question": "What is the primary function of chlorophyll inside plant chloroplasts?",
+      "options": ["Absorb light for photosynthesis", "Store excess cellular water", "Synthesize membrane lipids", "Decompose carbohydrates"],
+      "correctOptionIndex": 0,
+      "marks": 4
+    },
+    {
+      "id": "QB-006",
+      "subject": "Mathematics",
+      "topic": "Algebra",
+      "question": "Solve for x: 2^(x + 1) = 16.",
+      "options": ["x = 3", "x = 4", "x = 5", "x = 2"],
+      "correctOptionIndex": 0,
+      "marks": 4
+    },
+    {
+      "id": "QB-007",
+      "subject": "Mathematics",
+      "topic": "Geometry",
+      "question": "What is the sum of interior angles of a convex hexagon?",
+      "options": ["720°", "540°", "360°", "900°"],
+      "correctOptionIndex": 0,
+      "marks": 4
+    },
+    {
+      "id": "QB-008",
+      "subject": "Mathematics",
+      "topic": "Algebra",
+      "question": "What is the gradient (m) of the straight line 2y - 6x + 5 = 0?",
+      "options": ["3", "-3", "6", "2/5"],
+      "correctOptionIndex": 0,
+      "marks": 4
+    },
+    {
+      "id": "QB-009",
+      "subject": "Mathematics",
+      "topic": "Algebra",
+      "question": "Expand and simplify: (2x - 3)(x + 4).",
+      "options": ["2x² + 5x - 12", "2x² - 5x - 12", "2x² + 8x - 12", "2x² + 5x + 12"],
+      "correctOptionIndex": 0,
+      "marks": 4
+    },
+    {
+      "id": "QB-010",
+      "subject": "Science",
+      "topic": "Physics & Chemistry",
+      "question": "What is the SI unit of electric resistance?",
+      "options": ["Ohm (Ω)", "Ampere (A)", "Volt (V)", "Watt (W)"],
+      "correctOptionIndex": 0,
+      "marks": 4
+    },
+    {
+      "id": "QB-011",
+      "subject": "Science",
+      "topic": "Living Organisms",
+      "question": "Which chamber of the human heart pumps oxygenated blood into the aorta?",
+      "options": ["Left ventricle", "Right ventricle", "Left atrium", "Right atrium"],
+      "correctOptionIndex": 0,
+      "marks": 4
+    },
+    {
+      "id": "QB-012",
+      "subject": "Mathematics",
+      "topic": "Geometry",
+      "question": "What is the surface area of a sphere with radius r?",
+      "options": ["4πr²", "4/3 πr³", "2πr²", "πr²"],
+      "correctOptionIndex": 0,
+      "marks": 4
+    }
+  ],
+  "quizSubmissions": [
+    {
+      "id": "QS-001",
+      "quizId": "QZ-101",
+      "quizTitle": "Quadratic Equations & Polynomials",
+      "studentId": "ST-2026-0001",
+      "studentName": "Kasun Silva",
+      "classGrade": "Grade 10-A",
+      "score": 36,
+      "totalMarks": 40,
+      "submittedAt": "2026-11-15 10:30 AM",
+      "status": "Passed"
+    },
+    {
+      "id": "QS-002",
+      "quizId": "QZ-101",
+      "quizTitle": "Quadratic Equations & Polynomials",
+      "studentId": "ST-2026-0002",
+      "studentName": "Amaya Bandara",
+      "classGrade": "Grade 10-A",
+      "score": 24,
+      "totalMarks": 40,
+      "submittedAt": "2026-11-15 11:15 AM",
+      "status": "Passed"
+    }
+  ]
+}

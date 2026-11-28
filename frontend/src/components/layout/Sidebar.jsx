@@ -2,6 +2,19 @@ import { useLocation, Link, useNavigate } from 'react-router-dom';
 import {
   GraduationCap,
   LayoutDashboard,
+  Users,
+  BookOpen,
+  Link2,
+  Calendar,
+  Shield,
+  Bell,
+  Settings,
+  ClipboardCheck,
+  FileText,
+  HelpCircle,
+  Upload,
+  AlertTriangle,
+  FileUp,
   LogOut,
   X,
 } from 'lucide-react';
@@ -9,10 +22,42 @@ import { useAuth } from '../../context/AuthContext';
 import RoleBadge from '../ui/RoleBadge';
 
 const navConfig = {
-  admin: [{ icon: LayoutDashboard, label: 'Dashboard', path: '/admin/dashboard' }],
-  teacher: [{ icon: LayoutDashboard, label: 'Dashboard', path: '/teacher/dashboard' }],
-  student: [{ icon: LayoutDashboard, label: 'Dashboard', path: '/student/dashboard' }],
-  parent: [{ icon: LayoutDashboard, label: 'Dashboard', path: '/parent/dashboard' }],
+  admin: [
+    { icon: LayoutDashboard, label: 'Dashboard', path: '/admin/dashboard' },
+    { icon: Users, label: 'Teachers', path: '/admin/teachers' },
+    { icon: GraduationCap, label: 'Students', path: '/admin/students' },
+    { icon: BookOpen, label: 'Grades & Classes', path: '/admin/grades-classes' },
+    { icon: Link2, label: 'Parent Links', path: '/admin/parent-links' },
+    { icon: Calendar, label: 'Schedules', path: '/admin/schedules' },
+    { icon: Shield, label: 'Risk Rules', path: '/admin/risk-rules' },
+    { icon: Bell, label: 'Alert Log', path: '/admin/alert-log' },
+    { icon: Settings, label: 'Profile', path: '/admin/profile' },
+  ],
+  teacher: [
+    { icon: LayoutDashboard, label: 'Dashboard', path: '/teacher/dashboard' },
+    { icon: ClipboardCheck, label: 'Attendance', path: '/teacher/attendance' },
+    { icon: FileText, label: 'Marks', path: '/teacher/marks' },
+    { icon: HelpCircle, label: 'Quizzes', path: '/teacher/quizzes' },
+    { icon: Upload, label: 'Study Materials', path: '/teacher/materials' },
+    { icon: AlertTriangle, label: 'Needs Attention', path: '/teacher/attention' },
+    { icon: Calendar, label: 'Schedule', path: '/teacher/schedule' },
+    { icon: Settings, label: 'Profile', path: '/teacher/profile' },
+  ],
+  student: [
+    { icon: LayoutDashboard, label: 'Dashboard', path: '/student/dashboard' },
+    { icon: ClipboardCheck, label: 'Attendance & Marks', path: '/student/attendance-marks' },
+    { icon: FileUp, label: 'Submit Marks', path: '/student/submit-marks' },
+    { icon: HelpCircle, label: 'Quizzes', path: '/student/quizzes' },
+    { icon: BookOpen, label: 'Study Materials', path: '/student/materials' },
+    { icon: Calendar, label: 'Schedule', path: '/student/schedule' },
+    { icon: Settings, label: 'Profile', path: '/student/profile' },
+  ],
+  parent: [
+    { icon: LayoutDashboard, label: 'Dashboard', path: '/parent/dashboard' },
+    { icon: Bell, label: 'Alerts', path: '/parent/alerts' },
+    { icon: Calendar, label: 'Schedule', path: '/parent/schedule' },
+    { icon: Settings, label: 'Profile', path: '/parent/profile' },
+  ],
 };
 
 function Sidebar({ role, isOpen, onClose }) {

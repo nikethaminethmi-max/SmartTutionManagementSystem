@@ -1,6 +1,6 @@
 # ClassCore — Smart Tuition Management System (Frontend)
 
-ClassCore is a responsive React single-page application for Administrators, Teachers, Students, and Parents. It connects to the FastAPI backend in the SmartTutionManagementSystem project.
+ClassCore is a comprehensive, responsive React single-page application built for modern tuition centers and educational institutes. This frontend provides role-tailored dashboards and workflows for Administrators, Teachers, Students, and Parents.
 
 ---
 
@@ -11,8 +11,8 @@ ClassCore is a responsive React single-page application for Administrators, Teac
 - **Icons:** Lucide React
 - **Data Visualizations:** Recharts
 - **Typography:** Inter (Google Fonts)
-- **State & Context:** React Context for authenticated session state and toast notifications
-- **Service Architecture:** Centralized FastAPI access via `src/services/api.js`; the JWT is sent as a Bearer token
+- **State & Context:** React Context for mock authentication, session storage, and toast notifications
+- **Service Architecture:** Centralized data access via `src/services/api.js` (with `USE_MOCK = true` flag for seamless Python REST API swapping)
 
 ---
 
@@ -41,53 +41,32 @@ npm run dev
 ```
 Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-### 3. Run the FastAPI backend
-
-In a second terminal, activate the backend project's virtual environment and start its API:
-
-```powershell
-cd C:\SmartTutionManagementSystem\backend
-.\venv\Scripts\Activate.ps1
-uvicorn main:app --reload --port 8000
-```
-
-The frontend defaults to `http://localhost:8000`. To use another backend URL, set
-`VITE_API_BASE_URL` before starting Vite. The backend's CORS configuration must
-allow the frontend origin (`http://localhost:5173` by default).
-
-### Backend-connected screens
-
-The role dashboards use live FastAPI endpoints. The API currently supports
-dashboard data for all four roles, admin class/teacher listing, student academic
-records, teacher schedules/attendance/material uploads, and account registration
-and login. Other screens are temporarily disabled rather than showing mock data;
-the backend does not yet expose the required API routes for them. Password
-recovery is also not available in the backend.
-
-### 4. Build for Production
+### 3. Build for Production
 ```bash
 npm run build
 ```
 
 ---
 
-## Accounts
+## Demo Accounts
 
-Sign in using an email and password registered in the backend database. The
-backend login endpoint accepts email addresses (not student IDs).
+All four roles can be tested immediately using the demo credentials below:
+
+| Role | Email / ID | Password | Landing Route | Key Capabilities |
+| :--- | :--- | :--- | :--- | :--- |
+| **Admin** | `admin@classcore.lk` | `admin123` | `/admin/dashboard` | System stats, risk donut chart, teacher management, grades & classes, student directory, parent linking, class schedules, risk rules configuration, and system alert log. |
+| **Teacher** | `teacher@classcore.lk` | `teacher123` | `/teacher/dashboard` | Class schedules, manual roll-call & bulk CSV attendance, marks entry, student report-card verification queue, quiz management & question bank, study materials, and intervention list for students needing attention. |
+| **Student** | `student@classcore.lk`<br>*(or `ST-2026-0001`)* | `student123` | `/student/dashboard` | Student dashboard, risk explanation card, marks & attendance analytics with trend charts, report-card marks submission with image proof, randomized online quizzes with timer, and study materials download. |
+| **Parent** | `parent@classcore.lk` | `parent123` | `/parent/dashboard` | Multi-child switcher, progress overviews, attendance & marks summaries, alert notification audit log with detail viewer, and weekly timetables. |
 
 ---
 
-## Legacy page inventory (disabled in live mode)
-
-The descriptions below document the original mock-driven prototype. Only the
-role dashboards are active against the connected backend; other routes are
-intentionally disabled until the backend implements their APIs.
+## Complete Pages Built by Role
 
 ### Public & Authentication Pages
 - `/login`: Split-panel login with animated sky-blue left panel and gradient right panel, password visibility toggle, and inline validations.
 - `/register`: User registration with role selection.
-- `/forgot-password`: Redirects to login because the backend has no password recovery endpoint.
+- `/forgot-password`: Password recovery with verification steps.
 - `/403`: Role-based access denied page with redirect.
 - `/404`: Not found error page.
 
@@ -135,7 +114,7 @@ intentionally disabled until the backend implements their APIs.
 
 - **`src/utils/calc.js`**: Central calculation helpers — `calculateAttendancePercent`, `calculateAverageMarks`, `evaluateRiskStatus`, `getRiskExplanation`, `formatDateDDMMYYYY`. All dashboard pages use these for consistent data display.
 - **`src/config/riskRules.js`**: Single-source risk thresholds and weighting config shared across all roles.
-- **`src/services/api.js`**: Centralized FastAPI client with JWT authorization and explicit errors when an endpoint is unavailable.
+- **`src/services/api.js`**: Centralized mock data service reading from `src/mock/*.json`.
 
 ## UI Consistency Rules
 

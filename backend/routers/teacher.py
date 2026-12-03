@@ -12,10 +12,11 @@ GET  /teacher/dashboard-stats      — Teacher dashboard: students at-risk, upco
 from datetime import date, timedelta
 from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from database import get_db
-from dependencies import require_role, get_current_user
+from dependencies import require_role
 import models
 import schemas
 from safebox import calculate_safebox
@@ -136,14 +137,7 @@ def upload_tute(
 # ---------------------------------------------------------------------------
 # POST /teacher/attendance  — Bulk submit attendance for a schedule
 # ---------------------------------------------------------------------------
-class AttendanceBulkCreate(schemas.BaseModel if False else object):
-    pass
-
-
-from pydantic import BaseModel as _PydanticBase
-
-
-class AttendanceBulkPayload(_PydanticBase):
+class AttendanceBulkPayload(BaseModel):
     """
     Submit attendance for an entire session in one request.
     `records` is a list of {student_id, status} pairs.
@@ -153,7 +147,7 @@ class AttendanceBulkPayload(_PydanticBase):
     records: List[schemas.AttendanceCreate]
 
 
-class AttendanceBulkResponse(_PydanticBase):
+class AttendanceBulkResponse(BaseModel):
     schedule_id: int
     saved: int
     message: str

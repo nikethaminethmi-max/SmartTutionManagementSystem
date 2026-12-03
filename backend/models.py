@@ -1,7 +1,11 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from sqlalchemy import Column, Integer, String, Date, DateTime, Float, ForeignKey
 from sqlalchemy.orm import relationship
 from database import Base
+
+
+def utc_now():
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 # 1. The Core User Table (Handles Login for EVERYONE)
 class User(Base):
@@ -100,7 +104,7 @@ class Enrollment(Base):
     id = Column(Integer, primary_key=True, index=True)
     student_id = Column(Integer, ForeignKey("students.id"), nullable=False)
     class_id = Column(Integer, ForeignKey("class_batches.class_id"), nullable=False)
-    enrolled_at = Column(DateTime, default=datetime.utcnow)
+    enrolled_at = Column(DateTime, default=utc_now)
 
     # Relationships
     student = relationship("Student", back_populates="enrollments")
@@ -150,7 +154,7 @@ class Tute_Material(Base):
     class_id = Column(Integer, ForeignKey("class_batches.class_id"), nullable=False)
     title = Column(String, nullable=False)
     file_url = Column(String, nullable=False)
-    uploaded_at = Column(DateTime, default=datetime.utcnow)
+    uploaded_at = Column(DateTime, default=utc_now)
 
     # Relationships
     class_batch = relationship("Class_Batch", back_populates="materials")

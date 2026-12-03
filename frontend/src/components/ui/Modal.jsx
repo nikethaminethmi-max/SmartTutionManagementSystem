@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
 const sizeClasses = {
@@ -19,28 +19,32 @@ function Modal({
   const overlayRef = useRef(null);
   const contentRef = useRef(null);
   const previousFocusRef = useRef(null);
-
-  const handleKeyDown = useCallback(
-    (e) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    },
-    [onClose],
-  );
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (isOpen) {
       previousFocusRef.current = document.activeElement;
+      const handleKeyDown = (e) => {
+        if (e.key === 'Escape') {
+          onCloseRef.current();
+        }
+      };
+
       document.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
 
       const timer = setTimeout(() => {
         if (contentRef.current) {
+          const firstFormField = contentRef.current.querySelector(
+            'input, select, textarea',
+          );
           const focusable = contentRef.current.querySelectorAll(
             'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
           );
-          if (focusable.length > 0) {
+          if (firstFormField) {
+            firstFormField.focus();
+          } else if (focusable.length > 0) {
             focusable[0].focus();
           }
         }
@@ -55,7 +59,7 @@ function Modal({
         }
       };
     }
-  }, [isOpen, handleKeyDown]);
+  }, [isOpen]);
 
   const handleOverlayClick = (e) => {
     if (e.target === overlayRef.current) {

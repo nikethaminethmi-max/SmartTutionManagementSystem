@@ -1,409 +1,658 @@
- ClassCore — Smart Tuition Management System
+# 🎓 ClassCore – Smart Tuition Management System
 
-ClassCore is a full-stack tuition institute management system for administering classes, teachers, students, attendance, academic marks, fees, study materials, schedules, and academic-risk monitoring.
+### A Full-Stack Tuition Institute Management Platform
 
-The project includes a React frontend and a FastAPI backend backed by SQLite.
+**Manage Classes. Monitor Performance. Support Better Learning.**
 
-## Technology Stack
+ClassCore is a full-stack tuition institute management system designed to simplify academic administration and improve communication between administrators, teachers, students and parents.
 
-### Frontend
+The platform provides a centralized environment for managing students, teachers, classes, attendance, academic marks, quizzes, study materials, fee records and academic-risk monitoring.
 
-- React 18
-- Vite 6
-- React Router 6
-- Tailwind CSS
-- Recharts
-- Lucide React
+It combines a modern React frontend with a Python FastAPI backend and SQLite database.
 
-### Backend
+---
 
-- Python 3.10 or newer
-- FastAPI
-- SQLAlchemy
-- SQLite
-- PyJWT
-- bcrypt
+## 📌 Project Overview
 
-## System Roles
+ClassCore aims to digitize the daily operations of tuition institutes through a centralized web-based management platform.
 
-| Role | Main capabilities |
-| --- | --- |
-| Administrator | Manage teachers, students, parents, academic structure, schedules, alerts, and risk rules |
-| Teacher | Manage class attendance, marks, quizzes, and study materials for assigned classes |
-| Student | View class resources and quizzes, submit marks, and view personal academic data |
-| Parent | View only linked students, their schedules, materials, marks, and risk information |
+The system provides separate dashboards and functionalities based on user roles, ensuring that each user can access the information and tools relevant to them.
 
-## Main Features
+One of its key features is the **SAFE Box Academic-Risk Monitoring System**, which evaluates student attendance and academic performance to help identify students who may require additional academic support.
 
-- JWT-based login and role-based API authorization
-- Role-specific dashboards and navigation
-- Class batch creation and teacher assignment
-- Class schedule management
-- Bulk attendance submission
-- Study-material links
-- Student term-mark submission and viewing
-- Fee payment records in Sri Lankan Rupees (LKR)
-- Parent/child monitoring
-- SAFE Box academic-risk calculation
-- Quiz question bank and server-side scoring
-- Persistent frontend-service API under `/api`
-- Responsive React interface
+## 👥 User Roles & Access
 
-## Risk Monitoring
+The system supports four main user roles.
 
-The legacy student SAFE Box endpoint calculates status from attendance and
-term marks, using the thresholds implemented in `backend/safebox.py`. The
-frontend-compatible API also provides administrator-managed risk rules at
-`/api/risk-rules`; these are stored in the database and applied when
-compatibility attendance or marks are updated. The two paths are retained for
-backward compatibility and may use different thresholds.
+### 1. Administrator
 
-## Project Structure
+- Manage teachers, students and parents.
+- Manage grades, subjects and classes.
+- Assign teachers to classes.
+- Manage class schedules.
+- Configure academic-risk rules.
+- Manage alerts and notifications.
+- Review student academic information.
+- Manage the overall tuition institute system.
 
+### 2. Teacher
+
+- Access assigned classes.
+- View enrolled students.
+- Manage class attendance.
+- Submit and manage student marks.
+- Create and manage quizzes.
+- Manage quiz question banks.
+- Share study materials.
+- Monitor student academic performance.
+
+### 3. Student
+
+- Access personal academic dashboard.
+- View enrolled classes.
+- Check class schedules.
+- Access study materials.
+- View attendance records.
+- View academic marks.
+- Submit term marks and report-card information.
+- Participate in assigned quizzes.
+- View personal fee information.
+- Monitor academic-risk status through SAFE Box.
+
+### 4. Parent
+
+- Access linked student information.
+- Monitor children's academic progress.
+- View attendance records.
+- View academic marks.
+- Access class schedules.
+- View study materials.
+- Monitor fee information.
+- Check academic-risk information.
+
+---
+
+## ✨ Main Features
+
+### 🔐 1. Authentication & Security
+
+- JWT-based authentication.
+- Role-based access control.
+- Secure password hashing using bcrypt.
+- Protected API endpoints.
+- User-specific dashboards.
+- Parent and child account linking.
+- Session authentication using HTTP-only cookies.
+
+### 📊 2. Dashboard & Analytics
+
+Provides role-specific dashboards with relevant academic information.
+
+- Administrator dashboard.
+- Teacher dashboard.
+- Student dashboard.
+- Parent dashboard.
+- Academic performance summaries.
+- Attendance information.
+- Class and student information.
+
+### 👨‍🎓 3. Student Management
+
+- Register and manage students.
+- View student profiles.
+- Manage student academic information.
+- Organize students by grade and class.
+- Manage student records.
+- Link parents with their children.
+
+### 👨‍🏫 4. Teacher Management
+
+- Manage teacher accounts.
+- Organize teaching assignments.
+- Assign teachers to classes.
+- Manage teacher access and responsibilities.
+- Support teacher-specific dashboards.
+
+### 📚 5. Class & Academic Management
+
+- Create and manage class batches.
+- Organize grades and subjects.
+- Assign teachers to classes.
+- Manage academic structures.
+- Maintain class information.
+
+### 📅 6. Attendance Management
+
+- Record student attendance.
+- Submit attendance records in bulk.
+- View attendance history.
+- Monitor individual student attendance.
+- Allow students and parents to view relevant attendance information.
+
+### 📝 7. Academic Marks & Results
+
+- Submit student term marks.
+- Allow teachers to enter marks.
+- Provide a student mark-submission workflow.
+- Review submitted marks.
+- Verify or reject student submissions.
+- Display academic information through role-specific dashboards.
+
+### 🧠 8. SAFE Box – Academic-Risk Monitoring
+
+SAFE Box is an academic-risk monitoring feature designed to identify students who may require additional attention.
+
+The system evaluates student attendance and academic marks to determine an academic-risk status.
+
+Key capabilities:
+
+- Monitor student attendance.
+- Evaluate academic performance.
+- Calculate student academic-risk status.
+- Provide administrators with configurable risk rules.
+- Help teachers and parents identify students who may need academic support.
+
+The system includes legacy SAFE Box calculations and administrator-managed risk rules through the backend API.
+
+### 🧩 9. Quiz Management System
+
+- Create and manage quizzes.
+- Maintain a question bank.
+- Organize quiz questions.
+- Assign quizzes to students.
+- Allow students to participate in quizzes.
+- Submit quiz answers.
+- Perform server-side quiz scoring.
+- Store quiz submissions.
+
+### 📖 10. Study Materials Management
+
+- Allow teachers to share study materials.
+- Organize learning resources.
+- Store study-material links.
+- Allow students and linked parents to access relevant resources.
+
+### 💰 11. Fee Management
+
+- Maintain student fee records.
+- Record fee payment information.
+- View personal fee information.
+- Allow parents to monitor linked students' fee information.
+- Support administrative fee management.
+
+### 🔔 12. Alerts & Notifications
+
+- Manage alert records.
+- Support administrative alert management.
+- Allow teachers and administrators to create alerts.
+- Provide alert re-sending endpoints.
+
+*Note: External email and SMS delivery require an additional configured provider.*
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React 18 | Frontend development |
+| Vite 6 | Development server and build tool |
+| React Router 6 | Frontend routing |
+| Tailwind CSS | UI styling |
+| Recharts | Data visualization |
+| Lucide React | Icons |
+| Python 3.10+ | Backend development |
+| FastAPI | REST API development |
+| SQLAlchemy | Database ORM |
+| SQLite | Database management |
+| PyJWT | JWT authentication |
+| bcrypt | Password hashing |
+| Pydantic | Data validation |
+
+---
+
+## 🏗️ System Architecture
+
+ClassCore follows a frontend-backend architecture.
+
+```text
+             CLASSCORE TUITION MANAGEMENT SYSTEM
+                           |
+                  REACT FRONTEND
+                           |
+             ---------------------------
+             |           |             |
+         ADMIN        TEACHER       STUDENT
+             |           |             |
+             ----------- | -------------
+                        PARENT
+                           |
+                      REST API
+                           |
+                     FASTAPI
+                           |
+                -------------------
+                |                 |
+           AUTHENTICATION     API ROUTES
+                |                 |
+                -------------------
+                           |
+                     SQLALCHEMY
+                           |
+                       SQLITE
+                           |
+                 ACADEMIC DATA STORAGE
 ```
+
+---
+
+## 📁 Project Structure
+
+```text
 SmartTutionManagementSystem/
+│
 ├── backend/
-│   ├── main.py              # FastAPI application and public routes
-│   ├── auth.py              # Password hashing and JWT generation
-│   ├── dependencies.py      # Authentication and role dependencies
-│   ├── database.py          # SQLAlchemy and SQLite configuration
-│   ├── models.py            # Database models
-│   ├── compat_models.py     # Persistent records for frontend-only domains
-│   ├── frontend_api.py      # API contract consumed by frontend/src/services/api.js
-│   ├── schemas.py           # Pydantic request/response schemas
-│   ├── safebox.py           # SAFE Box calculation
+│   │
+│   ├── main.py                 # FastAPI application
+│   ├── auth.py                 # Password hashing and JWT
+│   ├── dependencies.py         # Authentication dependencies
+│   ├── database.py             # SQLAlchemy and SQLite setup
+│   ├── models.py               # Database models
+│   ├── compat_models.py        # Compatibility data models
+│   ├── frontend_api.py         # Frontend API integration
+│   ├── schemas.py              # Pydantic schemas
+│   ├── safebox.py              # SAFE Box calculations
+│   │
 │   ├── routers/
 │   │   ├── admin.py
 │   │   ├── teacher.py
 │   │   ├── student.py
 │   │   └── parent.py
-│   └── tuition.db           # SQLite database
+│   │
+│   ├── seed_demo_accounts.py   # Demo account creation
+│   └── tuition.db              # SQLite database
+│
 ├── frontend/
+│   │
 │   ├── src/
 │   │   ├── components/
 │   │   ├── context/
 │   │   ├── layouts/
 │   │   ├── pages/
 │   │   ├── routes/
-│   │   ├── services/        # Backend API client
+│   │   ├── services/           # Backend API client
 │   │   └── utils/
-│   └── package.json
-└── package.json             # Root frontend scripts
+│   │
+│   ├── package.json
+│   └── ...
+│
+├── package.json                # Root frontend scripts
+└── README.md
 ```
 
-## Prerequisites
+---
+
+## ⚙️ Installation & Setup
+
+### Prerequisites
+
+Make sure the following are installed:
 
 - Node.js 18 or newer
 - npm
 - Python 3.10 or newer
+- Visual Studio Code (recommended)
 
-## Installation
+### Step 1 – Clone the Repository
 
-### 1. Clone the repository
-
-```powershell
+```bash
 git clone https://github.com/nikethaminethmi-max/SmartTutionManagementSystem.git
+```
+
+Navigate into the project:
+
+```bash
 cd SmartTutionManagementSystem
 ```
 
-### 2. Install frontend dependencies
+### Step 2 – Install Frontend Dependencies
 
-```powershell
+```bash
 cd frontend
 npm install
 cd ..
 ```
 
-### 3. Set up the backend environment
+### Step 3 – Set Up the Backend
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create a Python virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the environment.
+
+**Windows PowerShell:**
 
 ```powershell
-cd backend
-python -m venv venv
 .\venv\Scripts\Activate.ps1
+```
+
+Upgrade pip:
+
+```bash
 python -m pip install --upgrade pip
+```
+
+Install backend dependencies:
+
+```bash
 pip install fastapi uvicorn sqlalchemy pydantic pyjwt bcrypt python-multipart
+```
+
+Return to the root project directory:
+
+```bash
 cd ..
 ```
 
-## Running the System
+---
 
-Start the backend and frontend in two separate terminals.
+## ▶️ Running the Application
 
-### Backend
+The frontend and backend must run in two separate terminals.
+
+### Terminal 1 – Start Backend
+
+```bash
+cd backend
+```
+
+Activate the virtual environment:
 
 ```powershell
-cd backend
 .\venv\Scripts\Activate.ps1
+```
+
+Create local demo accounts:
+
+```bash
+python seed_demo_accounts.py
+```
+
+Start the FastAPI server:
+
+```bash
 python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Backend URLs:
+Backend URL:
 
-- API: http://127.0.0.1:8000
-- Swagger documentation: http://127.0.0.1:8000/docs
-- OpenAPI schema: http://127.0.0.1:8000/openapi.json
-
-### Frontend
-
-From the repository root:
-
-```powershell
-npm run dev
+```text
+http://127.0.0.1:8000
 ```
 
-Or from the frontend directory:
+API Documentation:
 
-```powershell
-cd frontend
+```text
+http://127.0.0.1:8000/docs
+```
+
+OpenAPI Schema:
+
+```text
+http://127.0.0.1:8000/openapi.json
+```
+
+### Terminal 2 – Start Frontend
+
+From the main project directory:
+
+```bash
 npm run dev
 ```
 
 Frontend URL:
 
-- http://127.0.0.1:5173
+```text
+http://127.0.0.1:5173
+```
 
-## Demo Accounts
+Open the frontend URL in your browser to access ClassCore.
 
-The frontend demo credentials below are not automatically created in the
-backend database. To use them with the real API, run the development-only seed
-command described below.
+---
 
-| Role | Username / email | Password | Demo page |
-| --- | --- | --- | --- |
-| Admin | `admin@classcore.lk` | `admin123` | `/admin/dashboard` |
-| Teacher | `teacher@classcore.lk` | `teacher123` | `/teacher/dashboard` |
-| Student | `student@classcore.lk` (student ID is printed by the seed command) | `student123` | `/student/dashboard` |
-| Parent | `parent@classcore.lk` | `parent123` | `/parent/dashboard` |
+## 🔑 Demo Login Credentials
 
-## Backend Accounts and Authentication
+The following demo accounts can be created using the local development seed script.
 
-To create the demo accounts in the local SQLite database, run this once from
-the backend directory before starting the API:
+Run this command inside the backend directory:
 
-```powershell
-cd backend
-.\venv\Scripts\Activate.ps1
+```bash
 python seed_demo_accounts.py
 ```
 
-The script prints the student ID it assigned, which can also be used to log in.
-It does not overwrite existing accounts or passwords. It only runs against
-SQLite and is for local development; do not seed these public demo passwords
-in a production deployment. In production, register real users or provision
-accounts with unique passwords. The frontend-compatible registration route
-supports student, teacher, and parent roles; administrator accounts must be
-provisioned separately.
+| Role | Email | Password |
+|---|---|---|
+| Administrator | admin@classcore.lk | admin123 |
+| Teacher | teacher@classcore.lk | teacher123 |
+| Student | student@classcore.lk | student123 |
+| Parent | parent@classcore.lk | parent123 |
 
-`POST /api/auth/login` accepts an email address or student ID and password. It
-returns a `{ "user": ..., "token": ... }` response and sets an HttpOnly
-`classcore_access_token` cookie for `/api` requests. API clients can use the
-returned token or the cookie to authenticate protected requests. Protected
-routes enforce role restrictions and scope teacher, student, and parent
-access to their assigned classes or linked children.
+**Important:**
 
-## Connecting the Frontend to the Backend
+- These are development-only demo credentials.
+- The student ID is printed by the seed script and can also be used for student login.
+- The demo accounts are not automatically created in a fresh database.
+- Do not use these passwords in a production deployment.
 
-The frontend now uses the real API by default. In local development, Vite
-forwards `/api` requests to `http://127.0.0.1:8000`. Start the backend and
-frontend in separate terminals:
+---
 
-```powershell
-# Terminal 1
-cd backend
-.\venv\Scripts\Activate.ps1
-python seed_demo_accounts.py
-python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+## 🔌 Frontend & Backend Configuration
 
-# Terminal 2, from the repository root
-npm run dev
-```
+The frontend communicates with the backend using REST API endpoints.
 
-Open `http://127.0.0.1:5173`, then sign in with an account that exists in the
-backend database. The demo usernames and passwords above are mock accounts and
-are not automatically created in the backend database.
+Frontend environment variables:
 
-Frontend environment variables are read at build/start time:
+| Variable | Default | Description |
+|---|---|---|
+| `VITE_USE_MOCK` | `false` | Enables bundled mock data when set to `true` |
+| `VITE_API_BASE_URL` | `/api` | Backend API base URL |
+| `VITE_BACKEND_URL` | `http://127.0.0.1:8000` | Vite development proxy target |
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `VITE_USE_MOCK` | `false` | Set to `true` to use the bundled mock data instead of the backend |
-| `VITE_API_BASE_URL` | `/api` | API base URL; use the full backend URL when frontend and backend are hosted separately |
-| `VITE_BACKEND_URL` | `http://127.0.0.1:8000` | Vite development proxy target for `/api` |
-
-To customize local settings, copy `frontend/.env.example` to
-`frontend/.env.local` and edit the values. Restart Vite after changing
-environment variables. For a separately hosted frontend, build it with
-`VITE_USE_MOCK=false` and `VITE_API_BASE_URL=https://<your-backend-host>/api`.
-Set `CORS_ORIGINS` on the backend to the frontend origin, for example
-`https://<your-frontend-host>` (comma-separated if there is more than one).
-The frontend sends the login token as a Bearer token and includes credentials
-for the backend session cookie.
-
-The backend database URL can be set independently in the backend terminal:
-
-```powershell
-$env:DATABASE_URL = "sqlite:///./tuition.db"
-```
-
-When unset, the backend uses SQLite at `backend/tuition.db`. The compatibility
-API persists frontend-shaped records in the `frontend_records` table and
-settings such as risk rules in `frontend_settings`. On reads, it also imports
-available legacy SQL records into the compatibility format. Not every
-compatibility write is mirrored to every legacy SQL model; use the `/api`
-routes consistently for data managed through the frontend-compatible service.
-
-## Production Build
-
-```powershell
-cd frontend
-npm run build
-npm run preview
-```
-
-The generated static files are written to `frontend/dist/`.
-
-## Useful Root Commands
-
-```powershell
-npm run dev       # Start the Vite frontend
-npm run build     # Create a frontend production build
-npm run preview   # Preview the production build
-```
-
-The root package scripts do not start or manage the Python backend.
-
-## API Overview
-
-The original role-specific routes (`/admin/*`, `/teacher/*`, `/student/*`,
-`/parent/*`) and the original `/register` and `/login` routes remain available.
-The `/api/*` routes implement the paths used by the existing frontend service
-client. These routes return JSON and require authentication except for
-registration and login.
-
-| Resource | Endpoints | Access |
-| --- | --- | --- |
-| Authentication | `/api/auth/register`, `/api/auth/login`, `/api/auth/logout`, `/api/auth/change-password`, `/api/auth/forgot-password` | Public registration/login/logout; signed-in user for password change |
-| People and academic structure | CRUD at `/api/teachers`, `/api/students`, `/api/parents`, `/api/grades`, `/api/subjects`, `/api/classes`; `/api/academic-structure`; `/api/students/{id}/details`; parent link/unlink routes | Role-limited; writes generally admin-only |
-| Schedules and materials | CRUD at `/api/schedules` and `/api/study-materials` | Read access scoped to assigned classes or linked students; teachers can manage materials for their classes |
-| Attendance and risk | `/api/attendance`, `/api/attendance/batch`, `/api/risk-rules` | Attendance for admin/assigned teachers; risk-rule management for admin |
-| Alerts | `/api/alerts`, `/api/alerts/{id}/resend` | Admin reads and sends; admin/teacher can create alert records |
-| Marks | `/api/marks/verification-queue`, `/api/marks/student-submission`, `/api/marks/student-submissions`, `/api/marks/teacher-entry`; verify/reject routes under `/api/marks/verification-queue/{id}` | Students submit their own marks; teachers/admin review or enter marks, scoped to assigned classes |
-| Quizzes | `/api/quizzes`, `/api/quizzes/{id}/questions`, `/api/quizzes/submit`, `/api/question-bank`, `/api/quiz-submissions` | Students take assigned quizzes; teachers/admin manage quizzes and question banks |
-
-CRUD collections support `GET` list, `GET /{id}`, `POST`, `PUT /{id}`, and
-`DELETE /{id}` where listed. Administrators can also toggle status with
-`PATCH /api/teachers/{id}/toggle-status` and
-`PATCH /api/students/{id}/toggle-status`.
-
-Password-reset requests and alert re-sending return HTTP 503 until an email/SMS
-delivery provider is configured. Study materials persist metadata and a
-supplied URL. Student mark submissions may retain the frontend's base64 data
-URL in `reportCardUrl`; no external file-storage service is configured.
-
-### Authentication
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| POST | `/register` | Register a user and role profile |
-| POST | `/login` | Log in and receive a JWT access token |
-
-### Administrator
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/admin/classes` | List classes |
-| POST | `/admin/classes` | Create a class |
-| POST | `/admin/assign-teacher` | Assign or reassign a teacher and update class details |
-| GET | `/admin/teachers` | List teachers |
-
-### Teacher
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/teacher/dashboard-stats` | Get teacher dashboard statistics |
-| GET | `/teacher/classes/{class_id}/schedule` | View class schedule |
-| POST | `/teacher/classes/{class_id}/schedule` | Add a class session |
-| GET | `/teacher/classes/{class_id}/students` | List enrolled students |
-| POST | `/teacher/classes/{class_id}/tutes` | Add a study-material link |
-| POST | `/teacher/attendance` | Bulk submit attendance |
-
-### Student
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/student/dashboard-stats` | Get student dashboard data |
-| GET | `/student/classes` | View enrolled classes |
-| GET | `/student/attendance` | View attendance records |
-| GET | `/student/term-marks` | View term marks |
-| POST | `/student/term-marks` | Submit or update term marks |
-| GET | `/student/fees` | View fee payments |
-| GET | `/student/{student_id}/safebox` | Calculate SAFE Box status |
-
-### Parent
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/parent/dashboard` | View linked child's progress, attendance, marks, and fees |
-
-The returned JWT can be used to authenticate protected endpoints when the
-session cookie is not used.
+For local configuration, copy:
 
 ```text
-Authorization: Bearer <access_token>
+frontend/.env.example
 ```
 
-## Database
+To:
 
-The system uses SQLite and creates the database tables automatically at application startup. The database file is:
+```text
+frontend/.env.local
+```
+
+The backend supports SQLite by default.
+
+Default database location:
 
 ```text
 backend/tuition.db
 ```
 
-The SQLAlchemy models cover:
+You can configure the database URL through:
+
+```powershell
+$env:DATABASE_URL = "sqlite:///./tuition.db"
+```
+
+---
+
+## 🔗 API Overview
+
+The backend provides REST API endpoints for the system's main modules.
+
+| Module | Main Endpoints |
+|---|---|
+| Authentication | `/api/auth/login`, `/api/auth/register`, `/api/auth/logout` |
+| Teachers | `/api/teachers` |
+| Students | `/api/students` |
+| Parents | `/api/parents` |
+| Grades | `/api/grades` |
+| Subjects | `/api/subjects` |
+| Classes | `/api/classes` |
+| Schedules | `/api/schedules` |
+| Study Materials | `/api/study-materials` |
+| Attendance | `/api/attendance` |
+| Academic Marks | `/api/marks` |
+| Quizzes | `/api/quizzes` |
+| Question Bank | `/api/question-bank` |
+| Fees | `/api/fees` |
+| Academic Risk Rules | `/api/risk-rules` |
+| Alerts | `/api/alerts` |
+
+For the complete API endpoint documentation, run the backend and visit:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+---
+
+## 🗄️ Database Management
+
+ClassCore uses SQLite with SQLAlchemy ORM.
+
+The database tables cover:
 
 - Users
-- Administrators are represented by the user role
+- Administrators
 - Students
 - Teachers
 - Parents
 - Class batches
 - Enrollments
 - Class schedules
-- Attendance
+- Attendance records
 - Study materials
 - Term marks
 - Fee payments
-- Frontend compatibility records and settings (`frontend_records` and
-  `frontend_settings`)
+- Frontend compatibility records
+- Frontend settings
 
-## Backend Compatibility Status
+The database tables are initialized automatically when the backend starts.
 
-The backend exposes the `/api` service paths used by the existing frontend,
-including authenticated CRUD, attendance, configurable risk rules, alert
-records, marks review, quizzes, parent-child links, and study materials. These
-compatibility records are persistent in the configured database. Existing
-role-specific routes remain available as well.
+---
 
-Mock mode remains available by setting `VITE_USE_MOCK=true`. Real API mode is
-the default; local development is routed through the Vite `/api` proxy, while
-production can point `VITE_API_BASE_URL` directly at the deployed backend.
+## 🧪 Production Build
 
-External email/SMS delivery and external file storage are not configured.
-Password-reset and alert re-send operations report service errors rather than
-claiming those external actions succeeded. Compatibility data is persisted
-separately from most legacy ORM records; changes made through one API surface
-are not guaranteed to appear in every other legacy endpoint.
+To create a production build of the frontend:
 
-## Development Notes
+```bash
+cd frontend
+npm run build
+```
 
-- Replace the hard-coded JWT secret in `backend/auth.py` before deployment.
-- Configure CORS for the final frontend origin. The current backend allows the
-  local Vite origins `http://localhost:5173` and `http://127.0.0.1:5173`.
-- Do not use SQLite or demo credentials as the sole production database/security setup.
-- Use HTTPS and environment variables for secrets in a deployed environment.
-- The Vite development server does not currently proxy `/api` to FastAPI.
+The generated files are stored in:
 
-## License
+```text
+frontend/dist/
+```
 
-No license file is currently included. Add one before distributing or publishing the project.
+To preview the production build:
+
+```bash
+npm run preview
+```
+
+---
+
+## 🔐 Security Considerations
+
+The application includes:
+
+- JWT-based authentication.
+- bcrypt password hashing.
+- Role-based API authorization.
+- Protected API routes.
+- HTTP-only authentication cookies.
+- Parent-child access restrictions.
+- Environment-based frontend configuration.
+
+Before production deployment:
+
+1. Replace the development JWT secret with a strong secret.
+2. Configure allowed CORS origins.
+3. Use HTTPS.
+4. Avoid exposing database files.
+5. Replace demo accounts with real user accounts and secure passwords.
+6. Configure appropriate database backups.
+7. Configure external email and SMS providers if those features are required.
+
+---
+
+## ⚠️ Development Notes
+
+- SQLite is configured as the default database.
+- Mock mode is available through `VITE_USE_MOCK=true`.
+- Real API mode is the default.
+- Local development uses the Vite `/api` proxy configuration.
+- Email and SMS delivery providers are not configured by default.
+- External file storage is not currently configured.
+- The legacy SAFE Box calculation and configurable risk-rule implementation can use different thresholds.
+
+---
+
+## 🎯 Project Objectives
+
+- Digitize tuition institute administration.
+- Improve student information management.
+- Simplify teacher and class management.
+- Improve attendance monitoring.
+- Support academic performance tracking.
+- Identify students who may need additional academic support.
+- Provide parents with better visibility into student progress.
+- Centralize tuition fee information.
+- Improve communication between teachers, students and parents.
+
+---
+
+## 🚀 Future Enhancements
+
+Potential improvements for future versions include:
+
+- Automated email and SMS notifications.
+- Online payment gateway integration.
+- Advanced academic analytics.
+- Enhanced SAFE Box reporting.
+- Automated report-card generation.
+- Additional learning analytics.
+- Cloud-based deployment.
+- Automated database backups.
+- Mobile application integration.
+
+---
+
+## 👨‍💻 Development Team
+
+Developed as a university software development project by a team of three members.
+
+**Technologies:** React, TypeScript, Python, FastAPI and SQLite.
+
+
+---
+
+## 📄 License
+
+No license file is currently included in this repository. Add an appropriate license before distributing the project.
+
+---
+
+**ClassCore – Making Tuition Management Smarter.**
